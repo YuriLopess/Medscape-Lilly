@@ -15,21 +15,21 @@ export default {
 
   // Textos do banner (sugestão de texto de 03/12/2026, "Landing_Hematologia_Lilly_2026 - V01 revised by KM")
   event: {
-    name: 'Hematologia em perspectiva',
+    name: 'Leucemia linfocítica crônica (LLC) em perspectiva',
     eyebrow: 'Série em vídeo · Hematologia',
     tagline: 'Ciência e prática clínica em diálogo', // linha de rodapé do banner
-    title: ['Hematologia em', 'perspectiva'],
-    lead: 'Quatro conversas com especialistas para aproximar evidências, experiência clínica e decisões de tratamento.',
+    title: ['Leucemia linfocítica crônica', '(LLC) em perspectiva'],
+    lead: 'Quatro episódios com especialistas sobre a diretriz da EHA, as evidências emergentes e as decisões de tratamento na leucemia linfocítica crônica (LLC).',
     heroAlt: '',
   },
 
   // "Sobre a série" (Home, #sobre)
   about: {
     eyebrow: 'Sobre a série',
-    title: 'Conversas que partem da prática.',
-    text: 'Uma série audiovisual com diferentes perspectivas sobre a condução clínica em hematologia. Os vídeos exploram como a individualização do tratamento, a segurança e as comorbidades entram na conversa sobre cuidado.',
+    title: 'Como as evidências orientam as decisões na prática?',
+    text: 'A série discute as implicações da diretriz da EHA para a prática clínica e as perguntas que novas pesquisas buscam responder. Os especialistas abordam como a biologia da doença, as comorbidades e as preferências do paciente ajudam a individualizar o tratamento, considerando a eficácia e a segurança das opções na decisão compartilhada.',
     tagsLabel: 'Temas da série',
-    tags: ['Decisão clínica', 'Individualização', 'Segurança', 'Comorbidades'],
+    tags: ['Diretriz e novas evidências', 'Individualização do tratamento', 'Segurança e eficácia', 'Decisão compartilhada'],
   },
 
   // Empresa que apoia a série (logo em content.js → partnerLogo)
@@ -38,21 +38,37 @@ export default {
   nav: { home: 'Home', sobre: 'Sobre a série', destaques: 'Vídeos' },
 
   // Especialistas dos vídeos, pelo id do cadastro em content.js → people:
-  // { 'nome-sobrenome': { specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.', coi: 'Conflitos declarados.' } }
-  // Cargo, minicurrículo e conflitos: aguardando
+  // { 'nome-sobrenome': { part: 'Função na série', specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.',
+  //   coi: 'Conflitos declarados.' } }
+  // Minicurrículo e conflitos: aguardando
   people: {
-    'rafael-gaiola': { role: 'Especialista convidado' },
-    'talita-silveira': { role: 'Especialista convidada' },
-    'patricia-jacon': { role: 'Especialista convidada' },
+    'ederson-mattos': {
+      part: 'Palestrante principal',
+      specialty: 'Hematologia e Hemoterapia',
+      role: 'Coordenador médico da Hematologia do Hospital Amaral Carvalho',
+    },
+    'danielle-leao': {
+      part: 'Moderadora',
+      specialty: 'Hematologia e Hemoterapia',
+      role: 'Hematologista titular do Centro de Oncologia e Hematologia da BP – A Beneficência Portuguesa de São Paulo',
+    },
+    'talita-silveira': {
+      specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
+      role: 'Médica assistente no Centro de Referência de Neoplasias Hematológicas do A.C.Camargo Cancer Center',
+    },
+    'patricia-giacon': {
+      specialty: 'Hematologia e Hemoterapia',
+      role: 'Encarregada do Serviço de Onco-Hematologia do Hospital Santa Marcelina',
+    },
   },
 
   // Título e texto de apoio de cada vídeo: { id: ['Título', 'Texto de apoio.'] }. Provisórios até a lista final.
   content: {
-    'video-1': ['Como eu trato: decisões na prática clínica', 'Dr. Rafael Gaiola compartilha sua perspectiva sobre a condução clínica e os desafios que fazem parte das decisões em hematologia.'],
-    // Vídeo 2: tema e participante a confirmar
-    'video-2': ['Da evidência à decisão: uma conversa clínica', 'Uma conversa temática sobre os desafios da prática clínica.'],
-    'video-3': ['Individualização do tratamento na prática', 'Talita Silveira conversa sobre a individualização do tratamento e os aspectos clínicos que ajudam a orientar cada decisão.'],
-    'video-4': ['Segurança e comorbidades na escolha terapêutica', 'Patrícia Jacon aborda como segurança e comorbidades se conectam à individualização do tratamento e à tomada de decisão.'],
+    'video-1': ['O que mudou na diretriz da EHA 2026 para LLC?', 'Uma conversa sobre as principais atualizações da diretriz e como elas orientam as decisões de tratamento, da avaliação dos biomarcadores à escolha da primeira linha.'],
+    'video-2': ['O que as novas evidências podem mudar no tratamento da LLC?', 'Os especialistas discutem pesquisas sobre duração do tratamento, doença residual mensurável e novas combinações, além das perguntas que ainda precisam ser respondidas.'],
+    // Texto de apoio igual ao título do vídeo 4, como veio na revisão: confirmar com a Medscape
+    'video-3': ['Como individualizar a primeira linha de tratamento na LLC?', 'Eficácia, segurança e decisão compartilhada na LLC.'],
+    'video-4': ['Eficácia, segurança e decisão compartilhada na LLC', 'A Dra. Patrícia Giacon discute como ponderar benefícios, riscos e preferências do paciente, com atenção ao risco cardiovascular e às evidências sobre pirtobrutinibe após tratamento prévio com um inibidor covalente de BTK.'],
   },
 
   /* Avisos obrigatórios (diretrizes Medscape, versão em português do PDF).
@@ -91,8 +107,8 @@ export default {
     language: 'Idioma',
     exploreCoverage: 'Assistir à série',
     featuredEyebrow: 'Assista à série',
-    featuredTitle: 'Quatro temas, diferentes perspectivas.',
-    featuredLead: '',
+    featuredTitle: 'Tratamento da LLC na prática clínica',
+    featuredLead: 'Especialistas discutem diretrizes e evidências emergentes e mostram como a eficácia, a segurança e as preferências do paciente orientam a individualização do tratamento da leucemia linfocítica crônica (LLC).',
     watchNow: 'Assistir',
     duration: 'Duração',
     supportersTitle: 'Apoiadores',
@@ -121,7 +137,7 @@ export default {
     about: 'Sobre o vídeo',
     aboutIntro: (name, sponsor) => [
       `Este vídeo integra a série ${name}, desenvolvida pela Medscape com o apoio da ${sponsor}.`,
-      'São quatro conversas com especialistas sobre a condução clínica em hematologia: como a individualização do tratamento, a segurança e as comorbidades entram nas decisões de cuidado.',
+      'São quatro episódios com especialistas sobre a diretriz da EHA, as evidências emergentes e as decisões de tratamento na leucemia linfocítica crônica (LLC).',
     ],
     coiTitle: 'Declaração de conflitos de interesse e responsabilidade editorial',
     coiText: (sponsor) => [
@@ -135,7 +151,7 @@ export default {
     videoSoon: 'O vídeo será publicado aqui assim que a gravação final for aprovada.',
     // Página de conteúdo patrocinado: aviso no topo, acima do título (handoff, pág. 10)
     sponsoredBy: 'Com o apoio da',
-    // Abertura da página de vídeo: "Hematologia em perspectiva · Vídeo 2 de 4" e o índice da série
+    // Abertura da página de vídeo: "Leucemia linfocítica crônica (LLC) em perspectiva · Vídeo 2 de 4" e o índice da série
     episode: (n, total) => `Vídeo ${n} de ${total}`,
     inSeries: 'Nesta série',
     nowWatching: 'Você está assistindo',

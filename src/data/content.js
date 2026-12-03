@@ -1,5 +1,5 @@
-// Estrutura do conteúdo do site (ids, patrocinador, durações, imagens). A série "Hematologia em perspectiva" tem
-// 4 vídeos, todos na Home (seção "Assista à série", #destaques), cada um com página própria em #/videos/<slug>.
+// Estrutura do conteúdo do site (ids, patrocinador, durações, imagens). A série "Leucemia linfocítica crônica (LLC) em
+// perspectiva" tem// 4 vídeos, todos na Home (seção "Assista à série", #destaques), cada um com página própria em #/videos/<slug>.
 // Imagens: coloque os arquivos em /public/images e rode python scripts/gerar-variantes.py; enquanto não existirem,
 // o site mostra um placeholder no lugar.
 //
@@ -31,14 +31,15 @@ const partnerLogoWhite = 'images/logos/lilly-branco.png?v=1';
 
 /*
   Especialistas dos vídeos. Os vídeos citam a pessoa pelo nome; qualquer um dos nomes da lista liga o vídeo à foto e
-  aos dados dela. Especialidade, cargo, minicurrículo e conflitos em locales/<idioma>.js → people[id].
+  aos dados dela. Função na série, especialidade, cargo, minicurrículo e conflitos em locales/<idioma>.js → people[id].
   Foto (opcional, quadrada, 360 px ou mais): photo: 'images/especialistas/nome-sobrenome.jpg?v=1'. Sem foto, aparecem
   as iniciais.
 */
 const people = [
-  { id: 'rafael-gaiola', names: ['Dr. Rafael Gaiola'] },
-  { id: 'talita-silveira', names: ['Talita Silveira'] },
-  { id: 'patricia-jacon', names: ['Patrícia Jacon'] },
+  { id: 'ederson-mattos', names: ['Dr. Ederson Roberto de Mattos'] },
+  { id: 'danielle-leao', names: ['Dra. Danielle Leão'] },
+  { id: 'talita-silveira', names: ['Dra. Talita Máira Bueno da Silveira'] },
+  { id: 'patricia-giacon', names: ['Dra. Patrícia Giacon'] },
 ];
 const personByName = new Map(people.flatMap((p) => p.names.map((n) => [n, p])));
 
@@ -54,13 +55,14 @@ export const VIDEOS = 'videos';
   (e, se houver, transcriptPdf: 'transcricoes/video-1.pdf' e captionsSrc: 'videos/video-1.vtt').
   Não usar players externos (Vimeo, YouTube etc.): eles gravam cookies, e as diretrizes Medscape proíbem coletar
   dados pessoais nas landing pages.
-  Vídeos 1 e 2: gravados no workshop; 3 e 4: gravados à distância. Vídeo 2: tema e participante a confirmar.
+  Vídeos 1 e 2: gravados no workshop (palestrante e moderadora); 3 e 4: gravados à distância.
 */
+const workshop = [{ name: 'Dr. Ederson Roberto de Mattos' }, { name: 'Dra. Danielle Leão' }];
 const featuredBase = [
-  { n: 1, slug: 'como-eu-trato', speakers: [{ name: 'Dr. Rafael Gaiola' }] },
-  { n: 2, slug: 'da-evidencia-a-decisao' },
-  { n: 3, slug: 'individualizacao-do-tratamento', speakers: [{ name: 'Talita Silveira' }] },
-  { n: 4, slug: 'seguranca-e-comorbidades', speakers: [{ name: 'Patrícia Jacon' }] },
+  { n: 1, slug: 'diretriz-eha-2026', speakers: workshop },
+  { n: 2, slug: 'novas-evidencias-em-llc', speakers: workshop },
+  { n: 3, slug: 'primeira-linha-na-llc', speakers: [{ name: 'Dra. Talita Máira Bueno da Silveira' }] },
+  { n: 4, slug: 'eficacia-seguranca-e-decisao-compartilhada', speakers: [{ name: 'Dra. Patrícia Giacon' }] },
 ].map(({ n, ...v }) => ({
   id: `video-${n}`,
   number: n, // posição na série ("Vídeo 2 de 4" e o índice da abertura da página de vídeo)

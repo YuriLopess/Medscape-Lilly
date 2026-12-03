@@ -68,7 +68,7 @@ export function TranscriptDownload({ item }) {
   );
 }
 
-// Especialista: foto, nome, especialidade e cargo, minicurrículo e conflitos declarados
+// Especialista: foto, função na série (ex.: moderadora), nome, especialidade e cargo, minicurrículo e conflitos declarados
 function Speaker({ speaker }) {
   const { page } = useContent();
   return (
@@ -83,6 +83,7 @@ function Speaker({ speaker }) {
           </span>
         )}
         <div className="sk-id">
+          {speaker.part && <p className="sk-part">{speaker.part}</p>}
           <h4 className="sk-name">{speaker.name}</h4>
           {(speaker.specialty || speaker.role) && (
             <p className="sk-role">

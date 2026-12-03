@@ -1,4 +1,4 @@
-# Hematologia em perspectiva · Medscape (Lilly)
+# Leucemia linfocítica crônica (LLC) em perspectiva · Medscape (Lilly)
 
 Série de 4 vídeos de hematologia com especialistas, desenvolvida pela Medscape com o apoio da Lilly. Sem cobertura de congresso.
 
@@ -48,7 +48,8 @@ Pós-congresso, busca, programação) foi removido: componentes, estilos, textos
 
 ### Antes de publicar (aguardando o cliente)
 
-- Vídeo 2: tema e participante a confirmar. Cargo, minicurrículo, conflitos e fotos dos especialistas.
+- Vídeo 3: o texto de apoio veio igual ao título do vídeo 4 na revisão de textos; confirmar. Minicurrículo, conflitos e
+  fotos dos especialistas.
 - Vídeos, durações e transcrições; aprovação médica dos textos; traduções em inglês e espanhol.
 - Cadastro/login: as diretrizes Medscape dizem que landing pages não devem coletar dados pessoais.
 

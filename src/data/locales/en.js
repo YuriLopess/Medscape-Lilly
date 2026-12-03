@@ -15,20 +15,20 @@ export default {
 
   // Textos do banner (tradução da sugestão em português: aguardando aprovação)
   event: {
-    name: 'Hematology in perspective',
+    name: 'Chronic lymphocytic leukemia (CLL) in perspective',
     eyebrow: 'Video series · Hematology',
     tagline: 'Science and clinical practice in dialogue',
-    title: ['Hematology in', 'perspective'],
-    lead: 'Four conversations with experts bringing together evidence, clinical experience, and treatment decisions.',
+    title: ['Chronic lymphocytic leukemia', '(CLL) in perspective'],
+    lead: 'Four episodes with experts on the EHA guideline, emerging evidence, and treatment decisions in chronic lymphocytic leukemia (CLL).',
     heroAlt: '',
   },
 
   about: {
     eyebrow: 'About the series',
-    title: 'Conversations rooted in practice.',
-    text: 'A video series with different perspectives on clinical management in hematology. The videos explore how treatment individualization, safety, and comorbidities shape the conversation about care.',
+    title: 'How does evidence guide decisions in practice?',
+    text: 'The series discusses the implications of the EHA guideline for clinical practice and the questions new research seeks to answer. The experts address how disease biology, comorbidities, and patient preferences help individualize treatment, weighing the efficacy and safety of the options in shared decision-making.',
     tagsLabel: 'Series topics',
-    tags: ['Clinical decisions', 'Individualization', 'Safety', 'Comorbidities'],
+    tags: ['Guideline and new evidence', 'Treatment individualization', 'Safety and efficacy', 'Shared decision-making'],
   },
 
   // Empresa que apoia a série (logo em content.js → partnerLogo)
@@ -37,19 +37,35 @@ export default {
   nav: { home: 'Home', sobre: 'About the series', destaques: 'Videos' },
 
   // Especialistas dos vídeos, pelo id do cadastro em content.js → people:
-  // { 'nome-sobrenome': { specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.', coi: 'Conflitos declarados.' } }
+  // { 'nome-sobrenome': { part: 'Função na série', specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.',
+  //   coi: 'Conflitos declarados.' } }
   people: {
-    'rafael-gaiola': { role: 'Guest expert' },
-    'talita-silveira': { role: 'Guest expert' },
-    'patricia-jacon': { role: 'Guest expert' },
+    'ederson-mattos': {
+      part: 'Lead speaker',
+      specialty: 'Hematology and Hemotherapy',
+      role: 'Medical coordinator of Hematology at Hospital Amaral Carvalho',
+    },
+    'danielle-leao': {
+      part: 'Moderator',
+      specialty: 'Hematology and Hemotherapy',
+      role: 'Staff hematologist at the Oncology and Hematology Center of BP – A Beneficência Portuguesa de São Paulo',
+    },
+    'talita-silveira': {
+      specialty: 'Hematology and Hemotherapy, with a focus on onco-hematology',
+      role: 'Attending physician at the Reference Center for Hematologic Malignancies of A.C.Camargo Cancer Center',
+    },
+    'patricia-giacon': {
+      specialty: 'Hematology and Hemotherapy',
+      role: 'Head of the Onco-Hematology Service at Hospital Santa Marcelina',
+    },
   },
 
   // Título e texto de apoio de cada vídeo: { id: ['Título', 'Texto de apoio.'] }. Provisórios até a lista final.
   content: {
-    'video-1': ['How I treat: decisions in clinical practice', 'Dr. Rafael Gaiola shares his perspective on clinical management and the challenges that are part of decision-making in hematology.'],
-    'video-2': ['From evidence to decision: a clinical conversation', 'A thematic conversation about the challenges of clinical practice.'],
-    'video-3': ['Treatment individualization in practice', 'Talita Silveira discusses treatment individualization and the clinical aspects that help guide each decision.'],
-    'video-4': ['Safety and comorbidities in treatment choice', 'Patrícia Jacon addresses how safety and comorbidities connect to treatment individualization and decision-making.'],
+    'video-1': ['What changed in the EHA 2026 guideline for CLL?', 'A conversation about the main updates to the guideline and how they guide treatment decisions, from biomarker assessment to the choice of first-line therapy.'],
+    'video-2': ['What could new evidence change in CLL treatment?', 'The experts discuss research on treatment duration, measurable residual disease, and new combinations, as well as the questions that remain to be answered.'],
+    'video-3': ['How can first-line treatment be individualized in CLL?', 'Efficacy, safety, and shared decision-making in CLL.'],
+    'video-4': ['Efficacy, safety, and shared decision-making in CLL', 'Dr. Patrícia Giacon discusses how to weigh benefits, risks, and patient preferences, with attention to cardiovascular risk and the evidence on pirtobrutinib after prior treatment with a covalent BTK inhibitor.'],
   },
 
   // Required disclaimers (Medscape guidelines, English version from the PDF)
@@ -82,8 +98,8 @@ export default {
     language: 'Language',
     exploreCoverage: 'Watch the series',
     featuredEyebrow: 'Watch the series',
-    featuredTitle: 'Four topics, different perspectives.',
-    featuredLead: '',
+    featuredTitle: 'CLL treatment in clinical practice',
+    featuredLead: 'Experts discuss guidelines and emerging evidence and show how efficacy, safety, and patient preferences guide the individualization of treatment for chronic lymphocytic leukemia (CLL).',
     watchNow: 'Watch',
     duration: 'Duration',
     supportersTitle: 'Supporters',
@@ -112,7 +128,7 @@ export default {
     about: 'About the video',
     aboutIntro: (name, sponsor) => [
       `This video is part of the series ${name}, developed by Medscape with support from ${sponsor}.`,
-      'Four conversations with experts on clinical management in hematology: how treatment individualization, safety, and comorbidities shape care decisions.',
+      'Four episodes with experts on the EHA guideline, emerging evidence, and treatment decisions in chronic lymphocytic leukemia (CLL).',
     ],
     coiTitle: 'Conflict of interest and editorial responsibility statement',
     coiText: (sponsor) => [
@@ -126,7 +142,7 @@ export default {
     videoSoon: 'The video will be published here as soon as the final recording is approved.',
     // Sponsored content page: disclosure at the top, above the title (handoff, p. 10)
     sponsoredBy: 'With support from',
-    // Abertura da página de vídeo: "Hematologia em perspectiva · Vídeo 2 de 4" e o índice da série
+    // Abertura da página de vídeo: "Leucemia linfocítica crônica (LLC) em perspectiva · Vídeo 2 de 4" e o índice da série
     episode: (n, total) => `Video ${n} of ${total}`,
     inSeries: 'In this series',
     nowWatching: 'Now watching',

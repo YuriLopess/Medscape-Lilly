@@ -473,10 +473,14 @@ button { font: inherit; color: inherit; }
 /* Ficha do especialista no mesmo cartão branco da lateral e do índice da série */
 .sk { display: grid; gap: 18px; padding: 24px 26px 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 26px 50px -38px rgb(5 47 114 / .5); }
 .sk-head { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+/* Sem minicurrículo nem conflitos (ainda): o card termina na identificação, sem a linha divisória */
+.sk-head:last-child { padding-bottom: 0; border-bottom: 0; }
+.sk-head:last-child::after { content: none; }
 .sk-photo { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--blue-line); background: var(--blue-soft); color: rgb(5 74 167 / .6); object-fit: cover; }
 .sk-photo svg { margin-top: 6px; }
 .sk-photo--initials { background: var(--navy); color: #fff; font-family: var(--font-heading); font-size: 22px; font-weight: 700; }
 .sk-id { min-width: 0; }
+.sk-part { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lilly-red, #d31710); }
 .sk-name { margin: 0; font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); }
 .sk-role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
 /* Especialidade na mesma etiqueta dos temas da Home ("Sobre a série") */
