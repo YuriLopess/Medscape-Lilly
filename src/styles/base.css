@@ -424,7 +424,7 @@ button { font: inherit; color: inherit; }
 .cp-more-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); margin: 32px 0 0; padding: 0; list-style: none; }
 .cp-more-list li { display: flex; }
 .cp-more-item { display: flex; flex-direction: column; gap: 16px; width: 100%; text-decoration: none; }
-.cp-more .cp-more-media { aspect-ratio: 16 / 10; border-radius: 10px; box-shadow: 0 18px 36px -24px rgb(84 66 170 / .55); }
+.cp-more .cp-more-media { aspect-ratio: 16 / 10; border-radius: 10px; box-shadow: 0 18px 36px -24px rgb(5 47 114 / .5); }
 .cp-more-media img { transition: transform .5s var(--ease-out, ease); }
 .cp-more-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .cp-more-title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.28; color: var(--ink); transition: color .2s; }
@@ -506,7 +506,7 @@ button { font: inherit; color: inherit; }
 .cp .cp-player video, .cp .cp-player-media { border-radius: 12px; }
 /* Vídeo ainda não publicado: em vez do véu azul-escuro sobre a capa, um quadro de vidro claro no centro (a mesma
    linguagem do lavanda da abertura); a capa fica com as cores dela */
-.cp .cp-player--soon .cp-player-media { box-shadow: 0 22px 48px -28px rgb(84 66 170 / .45); }
+.cp .cp-player--soon .cp-player-media { box-shadow: 0 22px 48px -28px rgb(5 47 114 / .45); }
 /* O quadro usa o fundo da lateral e da ficha do especialista (#f7f8fd), quase opaco: a capa vermelha não tinge o
    quadro de rosa. "Em breve" no formato da Home (ponto azul + texto), sem pílula */
 .cp .cp-player-soon { inset: auto; left: 50%; top: 50%; width: min(440px, 86%); gap: 8px; padding: 22px 28px 24px; border: 1px solid #e7e7f6; border-radius: 14px;

@@ -14,16 +14,19 @@ import placeholders from '../../data/image-placeholders.json';
 */
 const SIZES = {
   'front-media': '(max-width: 640px) 170vw, (max-width: 900px) 135vw, (max-width: 1280px) 100vw, 88vw',
-  'area-media': '(max-width: 640px) 90vw, (max-width: 900px) 60vw, 520px',
-  'card-media': '(max-width: 640px) 90vw, 440px',
-  'tx-lead-media': '(max-width: 720px) 100vw, 420px',
-  'tx-thumb': '90px',
-  'nf-area-media': '76px',
-  'se-thumb': '124px',
-  'sy-video-media': '(max-width: 640px) 136px, 600px',
-  'tp-highlight-media': '(max-width: 900px) 100vw, 620px',
-  'cp-player-media': '(max-width: 1280px) 100vw, 1200px',
+  // Player da página de vídeo: coluna de ~780 px no computador (1100 px da página − 280 px da lateral − espaço);
+  // no celular e tablet, a largura da tela. Igual em vite.config.js (preload da capa)
+  'cp-player-media': '(max-width: 900px) 100vw, (max-width: 1372px) calc(100vw - 360px), 780px',
 };
+
+// Uma versão só (para atributos sem srcset, como o poster do <video>): a menor versão WebP com pelo menos `min` px
+export function variantAt(src, min = 1280) {
+  const widths = variants[src];
+  if (!widths) return src;
+  const original = widths[widths.length - 1];
+  const w = widths.find((x) => x >= min) ?? original;
+  return src.replace(/\.(jpg|webp)$/, w === original ? '.webp' : `-${w}.webp`);
+}
 
 // ext: 'jpg' ou 'webp' (o script gera os dois formatos para cada tamanho; artes com transparência só
 // existem em WebP)

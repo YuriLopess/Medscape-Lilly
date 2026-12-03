@@ -6,7 +6,7 @@ import Disclosure from '../layout/Disclosure.jsx';
 import NotFound from '../NotFound.jsx';
 import ShareBar from './ShareBar.jsx';
 import { About, TranscriptDownload } from './VideoTabs.jsx';
-import { Media } from '../ui/Media.jsx';
+import { Media, variantAt } from '../ui/Media.jsx';
 import Ribbon from '../ui/Ribbon.jsx';
 import { useContent } from '../../i18n.jsx';
 import { trackCard } from '../../analytics.js';
@@ -19,7 +19,8 @@ function VideoPlayer({ item }) {
   if (item.videoSrc) {
     return (
       <div className="cp-player">
-        <video controls preload="none" poster={item.image} src={item.videoSrc}>
+        {/* Capa antes do play: a versão WebP de 1280 px (~45 KB), não o JPEG original (~200 KB) */}
+        <video controls preload="none" poster={variantAt(item.image)} src={item.videoSrc}>
           {item.captionsSrc && <track kind="captions" srcLang="pt" label="Português" src={item.captionsSrc} default />}
         </video>
       </div>
@@ -74,7 +75,7 @@ export default function VideoPage({ item }) {
             {sponsor && (
               <p className="cp-disclosure cp-disclosure--compact">
                 <span className="cp-disclosure-label">{page.sponsoredBy}</span>
-                {sponsor.logoWhite ? <img className="cp-disclosure-logo" src={sponsor.logoWhite} alt={sponsor.name} width="532" height="240" /> : <strong>{sponsor.name}</strong>}
+                {sponsor.logoWhite ? <img className="cp-disclosure-logo" loading="lazy" src={sponsor.logoWhite} alt={sponsor.name} width="532" height="240" /> : <strong>{sponsor.name}</strong>}
               </p>
             )}
             <p className="cp-eyebrow">

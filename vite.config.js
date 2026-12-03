@@ -64,7 +64,7 @@ function routePreload(page) {
   const content = readFileSync(path('./src/data/content.js'), 'utf-8');
   const players = Object.fromEntries(
     [...content.matchAll(/\{\s*n:\s*(\d+),\s*slug:\s*'([^']+)'/g)]
-      .map(([, n, slug]) => [slug, preload(`images/videos/video-${n}.jpg`, '(max-width: 1280px) 100vw, 1200px')])
+      .map(([, n, slug]) => [slug, preload(`images/videos/video-${n}.jpg`, '(max-width: 900px) 100vw, (max-width: 1372px) calc(100vw - 360px), 780px')])
       .filter(([, img]) => img),
   );
   // Capas dos Destaques (Home): também aparecem na primeira tela, mas o navegador só as descobriria depois do
