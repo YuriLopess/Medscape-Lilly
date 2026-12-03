@@ -1,0 +1,43 @@
+# Ambiente local que espelha a produção (Debian + Apache + PHP + MariaDB).
+# Serve o site já construído em ./dist em http://localhost:8084 — rode `npm run build:login` antes.
+# Portas (8084/3311) diferentes das do HPN (8080/3307), do Opella (8081/3308), da SBOC (8082/3309) e do ASH (8083/3310) para todos rodarem juntos.
+services:
+  web:
+    build: ./docker
+    ports:
+      - "8084:80"
+    volumes:
+      - ./dist:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: lilly_2026
+      DB_USER: lilly_2026
+      DB_PASS: lilly-local
+      # link sem login local: http://localhost:8084/?acesso=banner-local-0123456789 (código só de teste)
+      BANNER_CODE: banner-local-0123456789
+      ADMIN_USER: admin
+      # Senha local "hpn-local" (mesmo hash de teste do HPN; bcrypt, `$` escapado como `$$` pro Compose).
+      ADMIN_PASSWORD_HASH: "$$2y$$10$$Rc3QlSCsfRuMmAoM/CztOOppCLwOoyxHVaviMa5tdFnDon7s04oYq"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: lilly_2026
+      MARIADB_USER: lilly_2026
+      MARIADB_PASSWORD: lilly-local
+      MARIADB_ROOT_PASSWORD: lilly-local-root
+    ports:
+      - "3311:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  db-data:

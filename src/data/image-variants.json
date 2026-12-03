@@ -1,0 +1,37 @@
+{
+  "images/hero.jpg": [
+    480,
+    720,
+    960,
+    1280,
+    1774
+  ],
+  "images/videos/video-1.jpg": [
+    480,
+    720,
+    960,
+    1280,
+    1691
+  ],
+  "images/videos/video-2.jpg": [
+    480,
+    720,
+    960,
+    1280,
+    1691
+  ],
+  "images/videos/video-3.jpg": [
+    480,
+    720,
+    960,
+    1280,
+    1691
+  ],
+  "images/videos/video-4.jpg": [
+    480,
+    720,
+    960,
+    1280,
+    1691
+  ]
+}

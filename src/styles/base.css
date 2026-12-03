@@ -1,0 +1,703 @@
+:root {
+  --navy: #0b2a55;
+  --navy-deep: #081f40;
+  --blue: #1570c9;
+  --blue-soft: #e8f2fb;
+  --blue-line: #cfe0f0;
+  --ink: #0f2742;
+  --text: #33485e;
+  --muted: #5b6d80;
+  --line: #dfe7ee;
+  --bg: #ffffff;
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--serif);
+  --font-body: var(--sans);
+  --navy-rgb: 11 42 85;        /* mesma cor de --navy, para degradês com transparência */
+  --accent-light: var(--blue); /* detalhes decorativos: barras de progresso, ícones */
+  --kind: var(--blue);         /* rótulos "Vídeo" / "Texto" */
+  --arc: #2e9cf0;              /* arcos do hero */
+  --max: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 6px;
+  /* Degradê suave azul-claro → branco → rosa (topo das páginas internas) */
+  --soft-gradient: linear-gradient(100deg, var(--blue-soft) 0%, #fff 42%, #fff 58%, #fdf1f6 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: only light; } /* só tema claro: o navegador não escurece a página sozinho */
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -100px; z-index: 50; background: #fff; padding: 10px 14px; }
+.skip:focus { top: 8px; }
+
+.container { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- Botões ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s, transform .15s; }
+.btn svg { transition: transform .15s; }
+.btn:hover svg { transform: translateX(3px); }
+.btn--light { background: #fff; color: var(--navy); }
+.btn--light:hover { background: var(--blue-soft); }
+.btn--dark { background: var(--navy); color: #fff; }
+.btn--dark:hover { background: var(--navy-deep); }
+
+/* ---------- Topo e cabeçalho ---------- */
+/* Faixa do topo: aviso obrigatório (B) à direita e, depois de um fio, o seletor de idioma */
+.topbar { position: relative; z-index: 25; background: #f5f6f8; border-bottom: 1px solid var(--line); /* mesmo tom do rodapé */ color: var(--muted); font-size: 12px; } /* acima do cabeçalho fixo, para a lista de idiomas abrir por cima dele */
+.topbar-inner { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; }
+.topbar-disclosure { margin: 0; font-weight: 500; letter-spacing: .01em; color: var(--ink); }
+
+/* Seletor de idioma: sem caixa, só bandeira redonda + sigla + seta; fundo aparece no hover */
+.lang-select { position: relative; flex: none; display: flex; align-items: center; margin-left: 14px; padding-left: 10px; border-left: 1px solid var(--line); }
+.lang-select-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border: 0; border-radius: 999px; background: none; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink); cursor: pointer; transition: background .2s ease; }
+.lang-select-btn:hover, .lang-select-btn[aria-expanded="true"] { background: rgb(255 255 255 / .8); }
+.lang-select-btn > svg { width: 11px; height: 11px; opacity: .7; transition: transform .2s ease; }
+.lang-select-btn[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.lang-select-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 168px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 34px rgb(var(--navy-rgb) / .16); }
+.lang-select-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: none; font-size: 14px; color: var(--ink); text-align: left; cursor: pointer; }
+.lang-select-menu button:hover { background: var(--blue-soft); }
+.lang-select-menu button[aria-pressed="true"] { font-weight: 600; background: var(--blue-soft); }
+/* Bandeira redonda (recorte central do desenho) */
+.flag { display: inline-flex; flex: none; width: 16px; height: 16px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); }
+.flag svg { width: 100%; height: 100%; }
+.lang-select-menu .flag { width: 18px; height: 18px; }
+/* Versões do celular (aviso no alto da primeira seção, idioma no menu): escondidas no desktop */
+.m-disclosure, .front-disclosure, .lang-list { display: none; }
+
+.site-header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+/* Cabeçalho em 3 zonas (Medscape à esquerda, menu no centro, Lilly à direita) */
+.header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; min-height: 100px; }
+/* align-items: flex-start → a logo mantém a proporção em vez de esticar até a largura do rótulo */
+.hb { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-decoration: none; }
+.hb--left { justify-self: start; }
+.hb--right { justify-self: end; }
+/* Brandbook Lilly: a logo com a tagline "A Medicine Company" não pode ter menos de 45 px de altura em tela */
+.hb-partner { width: auto; height: 46px; }
+.partner-name { max-width: 140px; font-family: var(--font-heading); font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--ink); } /* instituição sem logo */
+.hb-medscape { height: 34px; width: auto; }
+.header-inner .main-nav { justify-self: center; }
+
+.main-nav { display: flex; align-items: center; gap: 28px; }
+.main-nav ul { display: flex; align-items: center; gap: 40px; margin: 0; padding: 0; list-style: none; }
+/* Hover do menu: sublinhado que cresce do centro + cor mais viva; mesmo estado com o submenu aberto */
+.nav-link { position: relative; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 2px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--navy); text-decoration: none; transition: color .2s ease; }
+.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent-light); transform: scaleX(0); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.nav-link:hover, .nav-link:focus-visible, .nav-link[aria-expanded="true"] { color: var(--blue); }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-expanded="true"]::after { transform: scaleX(1); }
+.nav-link svg { transition: transform .25s ease; }
+.nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-link:not([aria-expanded="true"]):hover svg { transform: translateY(2px); }
+/* Logos do cabeçalho (links para o início): leve realce */
+.hb img { transition: opacity .2s ease, transform .2s ease; }
+.hb:hover img { opacity: .82; transform: translateY(-1px); }
+/* Item com aviso embaixo (ex.: "Conteúdo disponível em breve") */
+/* No computador o aviso fica pendurado embaixo do item, para os três itens do menu seguirem na mesma linha */
+.nav-note { position: absolute; top: calc(100% - 6px); left: 2px; font-size: 10.5px; font-weight: 400; line-height: 1.3; letter-spacing: .01em; color: var(--muted); white-space: nowrap; }
+@media (min-width: 901px) { .nav-link--note::after { bottom: 5px; } }
+@media (min-width: 901px) and (max-width: 1180px) { .nav-note { width: 116px; font-size: 10px; white-space: normal; } }
+.menu-toggle { display: none; background: none; border: 0; padding: 8px; color: var(--navy); cursor: pointer; }
+
+.nav-dropdown { position: relative; }
+.dropdown-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 32px rgb(var(--navy-rgb) / .14); }
+.main-nav .dropdown-menu { display: block; }
+.dropdown-menu a, .dropdown-menu button { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; background: none; border-radius: 4px; font-size: 14px; color: var(--navy); text-decoration: none; cursor: pointer; }
+.dropdown-menu a:hover, .dropdown-menu button:hover, .dropdown-menu button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); }
+/* Síntese final no fim do submenu "Cobertura", separada das áreas por um fio */
+.dropdown-menu .dropdown-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.dropdown-menu .dropdown-sep a { font-weight: 600; }
+@media (min-width: 901px) { .dropdown-menu a { white-space: nowrap; } } /* nomes das áreas numa linha só no menu do computador */
+
+/* ---------- Seções ---------- */
+.section { padding-block: clamp(56px, 7vw, 104px); }
+.section-title { margin: 0; font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--navy); }
+
+/* ---------- Cards ---------- */
+.card { flex: 0 0 min(390px, 82%); display: flex; }
+.card-media { aspect-ratio: 16 / 9; }
+
+/* ---------- Mídia e placeholders ---------- */
+.media { position: relative; overflow: hidden; background: var(--navy); }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media picture { display: contents; } /* o <picture> não cria caixa: a foto continua ocupando o quadro todo */
+/* Prévia desfocada (Media.jsx) por baixo da foto: aparece na hora; a foto entra por cima quando chega e a prévia sai */
+.media-ph { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(14px); transform: scale(1.12); transition: opacity .6s ease .1s; }
+.media.has-ph img { position: relative; opacity: 0; transition: opacity .5s ease, transform var(--t-zoom, 1.1s) var(--ease-out, ease); } /* junto com o zoom do hover (motion.css) */
+.media.has-ph.is-loaded img { opacity: 1; }
+.media.is-loaded .media-ph { opacity: 0; }
+/* Banner: prévia no mesmo enquadramento da foto (encostada à direita; no celular, no alto) */
+.front-media .media-ph { background-position: 100% 50%; }
+@media (max-width: 900px) { .front-media .media-ph { background-position: 82% 50%; } }
+@media (max-width: 640px) { .front-media .media-ph { background-position: 76% 0%; } }
+.media-placeholder { position: absolute; inset: 0; display: grid; place-items: center end; padding-right: 8%; background: linear-gradient(135deg, #0d2e5c 0%, #1d5aa3 55%, #4b93dc 100%); }
+.media-placeholder span { font-family: var(--sans); font-weight: 700; font-size: clamp(18px, 3vw, 30px); line-height: 1; color: rgba(255,255,255,.35); letter-spacing: -.01em; }
+.play-badge { position: absolute; left: 16px; bottom: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: rgba(8,31,64,.45); color: #fff; backdrop-filter: blur(2px); transition: background .2s, border-color .2s; }
+.play-badge svg { margin-left: 2px; }
+.play-badge--large { width: 48px; height: 48px; left: 20px; bottom: 18px; }
+.play-badge--large svg { width: 22px; height: 22px; }
+.duration { position: absolute; right: 12px; bottom: 12px; padding: 2px 8px; border-radius: 3px; background: rgba(8,31,64,.8); color: #fff; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* "● Em breve · 24 out": vídeo ainda não publicado, no lugar do botão de play */
+.soon-badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .95); color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 16px rgb(2 20 60 / .25); }
+.soon-badge--large { padding: 8px 15px; font-size: 12.5px; }
+.cp-player-soon .soon-badge { position: static; }
+/* Brilho lento passando pelas linhas do rascunho: o texto "sendo escrito" */
+@media (prefers-reduced-motion: no-preference) {
+}
+
+/* ---------- Explore por tema ---------- */
+
+/* "Em breve": no lugar de vídeos e notícias ainda não publicados.
+   Painel com o degradê das páginas internas; à direita, o calendário dos dias do congresso,
+   com o dia marcado (início, hoje ou encerramento) em azul e uma linha que avança com o congresso. */
+.soon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: clamp(20px, 2.6vw, 28px); padding: clamp(24px, 3.2vw, 44px); border-radius: 16px; background: linear-gradient(115deg, var(--blue-soft) 0%, #f3f9fd 46%, #fdf1f6 100%); box-shadow: inset 0 0 0 1px rgb(var(--navy-rgb) / .06); }
+.soon-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-light); }
+
+@media (max-width: 760px) {
+  .soon { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+/* O ponto do "Em breve" pulsa devagar e os dias sobem em sequência ao entrar na tela */
+@media (prefers-reduced-motion: no-preference) {
+  .soon-dot { animation: soon-pulse 2.2s ease-out infinite; }
+  @keyframes soon-pulse { 0% { box-shadow: 0 0 0 0 rgb(15 158 213 / .55); } 70%, 100% { box-shadow: 0 0 0 9px rgb(15 158 213 / 0); } }
+}
+
+.sy-video-media { aspect-ratio: 16 / 9; border-radius: var(--radius); box-shadow: 0 22px 50px rgb(2 20 60 / .45), 0 0 0 1px rgb(255 255 255 / .1); }
+.sy-video-media img { transition: transform .5s var(--ease-out, ease); }
+.sy-video-media .play-badge--large { width: 60px; height: 60px; left: 20px; bottom: 20px; }
+.sy-video-media .play-badge--large svg { width: 26px; height: 26px; }
+.sy-video-media .duration { right: 16px; bottom: 16px; padding: 4px 10px; font-size: 13.5px; }
+
+/* Camadas, de trás para a frente: foto, degradê, arcos, texto */
+.area-media { position: absolute; inset: 0; z-index: -3; }
+.area-media img { transition: transform .7s var(--ease-out, ease); }
+.area-media .media-placeholder span { display: none; }
+
+.tx-lead-media img, .tx-thumb img { transition: transform .35s ease; }
+
+.tx-lead-media { aspect-ratio: 16 / 10; border-radius: var(--radius); }
+
+.tx-thumb { flex: none; width: 88px; aspect-ratio: 16 / 9; margin-top: 4px; border-radius: var(--radius); }
+:is(.tx-thumb, .nf-area-media, .se-thumb, .cp-player-media) .media-placeholder span { display: none; } /* miniaturas (não cabe) e player "Em breve" (já tem texto) */
+
+@media (max-width: 720px) {
+  .tx-lead-media { aspect-ratio: 16 / 9; }
+  .tx-thumb { width: 80px; }
+}
+
+/* Entrada: os quadrados aparecem em sequência quando a seção entra na tela; ao trocar de aba
+   (Todos / Fotos / Vídeos) a grade é remontada e eles reaparecem com o mesmo efeito, rápido */
+@media (prefers-reduced-motion: no-preference) {
+}
+
+/* ---------- Apoiadores ---------- */
+/* Faixa contínua de logos: cartões em loop, bordas esfumadas, cor ao passar o mouse */
+.supporters { overflow: hidden; background: #fff; }
+
+/* ---------- Rodapé mínimo ---------- */
+/* Fundo cinza-claro; Medscape à esquerda e instituição à direita; no centro, público, aviso obrigatório (D) e privacidade (E) */
+.site-footer { background: #f5f6f8; border-top: 1px solid var(--line); padding-block: clamp(56px, 6vw, 88px) clamp(40px, 4vw, 56px); color: var(--text); }
+/* "Desenvolvido por" e os dois logos juntos, centralizados como o resto do rodapé */
+/* Cada marca no seu bloco, com rótulo próprio e um fio entre elas */
+.footer-brands { display: flex; align-items: flex-start; justify-content: center; gap: clamp(36px, 6vw, 72px); }
+.footer-brand { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.footer-brand > a { height: 48px; display: flex; align-items: center; }
+.footer-brands a { display: block; text-decoration: none; }
+.footer-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+/* Respiro entre os logos: 30 px de cada lado do fio, mais da metade da altura do selo da instituição (52 px) */
+.footer-logos-sep { align-self: stretch; width: 1px; background: rgb(var(--navy-rgb) / .2); }
+.footer-medscape img { height: 36px; width: auto; }
+.footer-partner img { width: auto; height: 48px; }
+.footer-center { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: clamp(40px, 4vw, 56px); text-align: center; }
+.footer-audience { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink); }
+/* D, no espírito do exemplo do PDF: bloco claro com fio azul em cima */
+.footer-legal { width: 100%; max-width: 1040px; margin: 0; padding: 10px 24px; border-top: 3px solid var(--blue-line); border-radius: 0 0 6px 6px; background: #eceff3; font-size: 11.5px; line-height: 1.55; color: var(--muted); } /* discreto: largo, baixo e cinza */
+.footer-privacy { font-size: 14px; color: var(--blue); text-decoration: none; }
+.footer-privacy:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .footer-medscape img { height: 28px; }
+  .footer-partner img { height: 45px; }
+  .footer-brands { gap: 24px; }
+  .footer-brand { align-items: flex-start; gap: 8px; }
+  .footer-brand > a { height: 45px; }
+  .footer-label { font-size: 12px; }
+  /* Celular: tudo alinhado à esquerda (texto longo centralizado fica com as bordas irregulares e cansa a leitura) */
+  .footer-brands { justify-content: flex-start; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .footer-center { align-items: stretch; gap: 16px; margin-top: 28px; text-align: left; }
+  .footer-audience { font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  /* D vira uma nota com fio à esquerda, sem caixa: mais leve e fácil de ler */
+  .footer-legal { padding: 10px 14px; font-size: 11.5px; line-height: 1.65; } /* mesma caixa cinza com fio azul do computador */
+  .footer-privacy { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
+  .footer-privacy::after { content: "↗"; content: "↗" / ""; margin-left: 6px; font-size: 13px; }
+}
+
+/* ---------- Trilha de navegação ---------- */
+/* "Cobertura / Pulmão / Notícias": diz onde a pessoa está e devolve à área sem usar o Voltar do navegador */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+.crumbs a { color: var(--blue); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs > span:last-child a { color: var(--muted); }
+.crumbs-sep { margin-inline: 8px; color: var(--line); }
+
+.tp-highlight-media { align-self: center; width: 100%; aspect-ratio: 16 / 9; }
+
+.lp-title { margin: 0; font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; color: var(--ink); }
+
+/* ---------- Busca ---------- */
+.se { padding-block: clamp(28px, 4vw, 48px); }
+.se-thumb { flex: none; width: 124px; aspect-ratio: 16 / 9; border-radius: var(--radius); }
+
+/* ---------- Página interna de conteúdo ---------- */
+.cp-hero { position: relative; overflow: hidden; background: var(--soft-gradient); border-bottom: 1px solid var(--line); }
+.cp-hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 5vw, 72px); min-height: 500px; padding-block: 56px 72px; }
+.cp-title { max-width: 22ch; margin: 16px 0 20px; font-family: var(--font-heading); font-size: clamp(30px, 3.6vw, 48px); font-weight: 700; line-height: 1.12; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+/* Conteúdo patrocinado: aviso com a logo acima do título (handoff, pág. 10) */
+.cp-disclosure { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 9px 16px; border: 1px solid var(--blue-line); border-radius: 8px; background: #fff; }
+.cp-disclosure-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kind); }
+.cp-disclosure-logo { display: block; height: 46px; width: auto; } /* logo com tagline: mínimo de 45 px (brandbook Lilly) */
+/* Botão de volta à área: contorno em vez de preenchido, para não competir com as ações principais */
+.cp-return { padding-block: 16px clamp(64px, 7vw, 104px); }
+.btn--outline { border: 1.5px solid var(--blue); background: #fff; color: var(--blue); }
+.btn--outline:hover { background: var(--blue); color: #fff; }
+.btn--outline svg { transition: transform .2s ease; }
+.btn--outline:hover svg { transform: translateX(-3px); }
+.cp-summary { max-width: 62ch; margin: 0; font-size: clamp(15.5px, 1.25vw, 17.5px); line-height: 1.75; color: var(--text); }
+
+
+.cp-player-media { aspect-ratio: 16 / 9; }
+.cp-player-media .play-badge--large { width: 76px; height: 76px; left: 50%; bottom: 50%; transform: translate(-50%, 50%); }
+.cp-player-media .play-badge--large svg { width: 32px; height: 32px; }
+.cp-player-media .duration { right: 16px; bottom: 16px; padding: 4px 10px; font-size: 14px; }
+.cp-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
+/* Vídeo ainda sem arquivo: capa escurecida com "Em breve" e a data prevista no centro */
+.cp-player--soon .cp-player-media { border-radius: 10px; box-shadow: 0 18px 44px rgb(var(--navy-rgb) / .16); }
+.cp-player-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: #fff;
+  background: linear-gradient(180deg, rgb(var(--navy-rgb) / .45) 0%, rgb(var(--navy-rgb) / .82) 100%); }
+.cp-player-soon > p { margin: 0; }
+.cp-player-soon-date { font-family: var(--font-heading); font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; line-height: 1.15; }
+.cp-player-soon-note { max-width: 40ch; font-size: 14.5px; line-height: 1.5; color: rgb(255 255 255 / .85); }
+.cp-player { position: relative; }
+
+/* ---------- Não encontrado ---------- */
+/* Topo no mesmo degradê das páginas internas, com o 404 vazado à direita e os caminhos de volta */
+.nf-hero { background: var(--soft-gradient); border-bottom: 1px solid var(--line); overflow: hidden; }
+.nf-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding-block: clamp(48px, 7vw, 88px); }
+.nf-text { max-width: 42em; margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: var(--text); }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.nf-actions .btn--outline:hover svg { transform: none; }
+.nf-code { margin: 0; font-family: var(--font-heading); font-size: clamp(120px, 15vw, 210px); font-weight: 800; line-height: .8; letter-spacing: -.04em; background: linear-gradient(180deg, rgb(21 112 201 / .2), rgb(21 112 201 / .04) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+.nf-area-media { flex: none; width: 76px; aspect-ratio: 4 / 3; border-radius: 4px; }
+@media (max-width: 900px) {
+  .nf-hero-inner { grid-template-columns: 1fr; }
+  .nf-code { display: none; }
+}
+@media (max-width: 560px) {
+  .nf-hero-inner { padding-block: 24px 36px; }
+  .nf-text { font-size: 16px; }
+  .nf-actions .btn { flex: 1 1 100%; justify-content: center; min-height: 48px; }
+  .nf-area-media { width: 64px; }
+}
+
+@media (max-width: 900px) {
+  .cp-hero-inner { grid-template-columns: 1fr; min-height: 0; gap: 8px; padding-top: 24px; }
+  .cp .cp-hero-inner { grid-template-columns: 1fr; }
+  .cp-hero-text { display: contents; }
+}
+@media (max-width: 640px) {  .cp-title { font-size: 28px; }
+  .cp-player-media .play-badge--large { width: 60px; height: 60px; }
+
+}
+
+/* ---------- Página de vídeo: player, compartilhamento e abas ---------- */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.share-label { margin-right: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.share-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--blue-line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+.share-btn:hover, .share-btn:focus-visible { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+.vt-title { margin: 0; font-family: var(--font-heading); font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+
+.tr-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.tr-download { display: grid; gap: 8px; justify-items: end; }
+.tr-download .btn, a.btn[download] { border: 0; cursor: pointer; }
+.tr-download .btn:disabled { opacity: .6; cursor: progress; }
+.tr-download .btn:hover svg { transform: translateY(2px); }
+
+@media (max-width: 640px) {
+  .share-label { width: 100%; }
+  .share-btn { flex: 1; justify-content: center; }
+  .tr-download { width: 100%; justify-items: stretch; }
+  .tr-download .btn { justify-content: center; min-height: 48px; }
+  .cp-player-soon { gap: 8px; padding: 14px; }
+  .cp .cp-player-soon { width: 90%; padding: 12px 14px; }
+  .cp-player-soon-date { font-size: 18px; }
+  .cp-player-soon-note { font-size: 12.5px; }
+}
+
+/* ---------- Página de vídeo: coluna de leitura e abertura compacta ---------- */
+/* Tudo numa coluna de 1000 px (abertura, player, abas, relacionados), em vez dos 1200 px da Home */
+.cp { --max: 1100px; }
+.cp .cp-hero-inner { grid-template-columns: minmax(0, 1fr); align-items: center; min-height: clamp(340px, 25vw, 400px); padding-block: clamp(36px, 4vw, 52px); }
+/*
+  Abertura da página de vídeo: o mesmo azul e a mesma fita do banner da Home (key visual Medscape), com título branco.
+  A Lilly entra no cartão da série, à direita, sem mudar a linguagem do site: números e vídeo aberto em Lilly Red
+  (#D31710, paleta web do brandbook) e o logo em vermelho sobre branco, a aplicação preferida pelo brandbook.
+*/
+.cp .cp-hero { --lilly-red: #d31710; position: relative; isolation: isolate; overflow: hidden; border-bottom: 0; color: #fff;
+  background:
+    radial-gradient(ellipse 48% 74% at 12% 10%, rgb(15 158 213 / .42), transparent 72%),
+    linear-gradient(100deg, #054aa7 0%, #052f72 48%, #04204f 100%); }
+/* A fita passa entre o texto e o cartão, como a da Home passa entre o texto e a foto */
+.cp-ribbon { position: absolute; inset: 0 -5% 0 34%; z-index: -1; width: 71%; height: 100%; overflow: visible; pointer-events: none; }
+.cp-ribbon path { fill: none; vector-effect: non-scaling-stroke; }
+/* Abaixo de 1200 px o cartão chega perto do texto e a fita passaria por cima dele */
+@media (max-width: 1199px) { .cp-ribbon { display: none; } }
+.cp .cp-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); align-items: center; gap: clamp(40px, 7vw, 120px); min-height: clamp(400px, 30vw, 460px); padding-block: clamp(40px, 4.5vw, 60px); }
+.cp .cp-hero-text { max-width: 600px; }
+.cp .crumbs { margin-bottom: 26px; }
+.cp .crumbs a { color: #fff; }
+.cp .crumbs > span:last-child a { color: rgb(255 255 255 / .72); }
+.cp .crumbs-sep { color: rgb(255 255 255 / .4); }
+.cp .cp-hero :focus-visible { outline-color: #fff; }
+/* Mesma voz do "Série em vídeo · Hematologia" do banner da Home, um degrau menor */
+.cp-eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: .05em; color: #fff; }
+.cp-eyebrow span { margin-inline: 4px; color: rgb(255 255 255 / .55); }
+.cp .cp-title { max-width: 20ch; margin: 0 0 16px; font-size: clamp(30px, 3vw, 44px); line-height: 1.1; letter-spacing: -.01em; color: #fff; text-shadow: 0 2px 22px rgb(2 22 66 / .45); }
+.cp .cp-summary { max-width: 44ch; font-size: 17px; line-height: 1.6; color: rgb(255 255 255 / .88); }
+/* No computador o apoio vai no pé do cartão; a versão branca é a do celular e do tablet */
+.cp-disclosure--compact { display: none; }
+
+/* Cartão da série: branco, como os cartões da página (Compartilhar, ficha); a Lilly entra no vermelho */
+.cp-series { position: relative; padding: 26px 28px 22px; border-radius: 14px; background: #fff; color: var(--text); box-shadow: 0 30px 60px -34px rgb(2 16 48 / .75); }
+.cp-series-label { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.cp-series-list { margin: 0; padding: 0; list-style: none; }
+.cp-series-list li + li { border-top: 1px solid var(--line); }
+.cp-series-link { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 13px 0; font-size: 14.5px; line-height: 1.4; color: var(--text); text-decoration: none; }
+.cp-series-n { font-family: var(--font-heading); font-size: 17px; font-weight: 700; line-height: 1; color: var(--lilly-red); font-variant-numeric: tabular-nums; }
+/* Sublinhado no hover: um fio vermelho claro que corre da esquerda para a direita (em títulos de duas linhas, linha a linha) */
+.cp-series-text { padding-bottom: 3px; background: linear-gradient(rgb(211 23 16 / .32), rgb(211 23 16 / .32)) 0 100% / 0 1.5px no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .45s var(--ease-out, ease-out), color .25s ease; }
+.cp-series-link:hover .cp-series-text, .cp-series-link:focus-visible .cp-series-text { background-size: 100% 1.5px; color: var(--ink); }
+.cp-series-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+/* Vídeo aberto: fio vermelho na borda do cartão, título em azul e "Você está assistindo" */
+.cp-series-link[aria-current]::before { content: ''; position: absolute; left: -28px; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background: var(--lilly-red); }
+.cp-series-link[aria-current] .cp-series-title { font-family: var(--font-heading); font-weight: 700; color: var(--ink); }
+.cp-series-now { display: block; margin-top: 5px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--lilly-red); }
+/* Apoio no pé do cartão: logo com tagline a 46 px (mínimo 45 px no brandbook), solto sobre o branco */
+.cp .cp-hero .cp-series .cp-disclosure { display: flex; align-items: flex-end; gap: 12px; margin: 10px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.cp-series .cp-disclosure-label { color: var(--muted); }
+.cp .vp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; grid-template-areas: 'player aside' 'about aside'; column-gap: clamp(28px, 3.5vw, 48px); align-items: start; padding-block: clamp(36px, 4.5vw, 56px) clamp(48px, 6vw, 80px); }
+.cp .vp-player { grid-area: player; }
+.cp .vp-about { grid-area: about; padding-top: clamp(32px, 4vw, 44px); }
+.cp .vp-layout { padding-bottom: clamp(48px, 5.5vw, 72px); }
+
+/* Título "Sobre o vídeo" com a mesma linha em degradê dos títulos da
+   Home (Destaques, Apoiadores): azul-claro, azul e magenta se apagando */
+.cp .ab > .vt-title { position: relative; padding-bottom: 16px; }
+.cp .ab > .vt-title::after, .cp-more-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-light) 0%, #054aa7 38%, rgb(160 43 147 / .55) 72%, rgb(160 43 147 / 0) 100%); }
+.cp .ab > .vt-title + p { margin-top: 20px; }
+
+/* Transcrição na lateral: título como o de "Compartilhar" e o botão do PDF na largura do quadro */
+.cp .vp-tr { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+/* Botão do PDF: o azul cheio dos botões do site; sem transcrição ainda, apagado no azul-claro */
+.cp .vp-tr .btn { justify-content: center; border: 0; min-height: 46px; border-radius: 6px; background: var(--blue); font-size: 14px; color: #fff; }
+.cp .vp-tr .btn:hover:not(:disabled) { background: var(--navy-deep); }
+.cp .vp-tr .btn:disabled { background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue-line); color: var(--muted); opacity: 1; cursor: not-allowed; transform: none; }
+.cp .vp-tr .tr-download { justify-items: stretch; }
+.cp .vp-tr .tr-note { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+/* "Continue explorando": a lista dos destaques da Home, em três colunas, no fundo branco da página (o espaço de cima
+   já vem do fim da coluna do vídeo) */
+.cp-more { padding-block: 0 clamp(56px, 6vw, 88px); }
+.cp-more-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px 32px; padding-bottom: 22px; }
+.cp-more-lead { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #575c78; }
+.cp-more-back { display: inline-flex; align-items: center; gap: 8px; padding-block: 6px; font-size: 15px; font-weight: 600; color: var(--blue); text-decoration: none; }
+.cp-more-back svg { width: 16px; height: 16px; transition: transform .2s; }
+.cp-more-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cp-more-back:hover svg { transform: translateX(-3px); }
+.cp-more-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); margin: 32px 0 0; padding: 0; list-style: none; }
+.cp-more-list li { display: flex; }
+.cp-more-item { display: flex; flex-direction: column; gap: 16px; width: 100%; text-decoration: none; }
+.cp-more .cp-more-media { aspect-ratio: 16 / 10; border-radius: 10px; box-shadow: 0 18px 36px -24px rgb(84 66 170 / .55); }
+.cp-more-media img { transition: transform .5s var(--ease-out, ease); }
+.cp-more-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cp-more-title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.28; color: var(--ink); transition: color .2s; }
+.cp-more-text { font-size: 14px; line-height: 1.5; color: #575c78; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cp-more .fv-meta { margin-top: 4px; color: #575c78; }
+.cp-more-item:hover img, .cp-more-item:focus-visible img { transform: scale(1.05); }
+.cp-more-item:hover .cp-more-title, .cp-more-item:focus-visible .cp-more-title { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.cp-more-item:hover .fv-play { background: #fff; color: var(--ink); }
+.cp-more-item:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 4px; border-radius: 10px; }
+
+/* Tablet e celular: a lista vira linhas (capa à esquerda, texto à direita), como na Home */
+@media (max-width: 900px) {
+  .cp-more-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; }
+  .cp-more-list li + li { border-top: 1px solid #e7e7f6; }
+  .cp-more-item { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: center; gap: 16px; padding: 18px 0; }
+  .cp-more-title { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .cp-more-text { display: none; }
+  .cp-more .fv-meta { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; }
+  .cp-more .fv-meta > span + span::before { content: none; }
+}
+
+/* Lateral: compartilhar, ficha e transcrição, parada no lugar */
+/* Mesmo cartão do índice da série na abertura: branco, borda clara e sombra azul suave; seções com o rótulo em caixa
+   alta azul dos títulos pequenos do site ("Nesta série", "Sobre a série") */
+.cp .vp-aside { grid-area: aside; display: grid; gap: 22px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 26px 50px -38px rgb(5 47 114 / .5); }
+.cp .vp-aside .share { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; }
+.cp .vp-aside :is(.share-label, .vp-side-title) { grid-column: 1 / -1; margin: 0 0 4px; font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+/* Botões no cantinho reto dos botões do site (não pílula) */
+.cp .vp-aside .share-btn { justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--blue-line); border-radius: 6px; background: #fff; font-size: 14px; color: var(--blue); }
+.cp .vp-aside .share-btn:hover, .cp .vp-aside .share-btn:focus-visible { border-color: var(--blue); background: var(--blue); color: #fff; }
+.cp .vp-facts { gap: 14px; border-top-color: var(--line); }
+.cp .vp-facts dt { font-size: 12.5px; color: var(--muted); }
+.cp .vp-facts dd { font-family: var(--font-heading); font-size: 15px; font-weight: 700; }
+.vp-facts { display: grid; gap: 12px; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.vp-facts div { display: grid; gap: 2px; }
+.vp-facts dt { font-size: 12.5px; color: var(--muted); }
+.vp-facts dd { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+
+/* "Sobre o vídeo" */
+.ab > p { max-width: 70ch; margin: 14px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--text); }
+.ab .ab-title { margin: 30px 0 0; font-family: var(--font-heading); font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.sk-list { display: grid; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+/* Ficha do especialista no lavanda da página: identificação no alto, minicurrículo e conflitos embaixo */
+/* Ficha do especialista no mesmo cartão branco da lateral e do índice da série */
+.sk { display: grid; gap: 18px; padding: 24px 26px 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 26px 50px -38px rgb(5 47 114 / .5); }
+.sk-head { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sk-photo { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--blue-line); background: var(--blue-soft); color: rgb(5 74 167 / .6); object-fit: cover; }
+.sk-photo svg { margin-top: 6px; }
+.sk-photo--initials { background: var(--navy); color: #fff; font-family: var(--font-heading); font-size: 22px; font-weight: 700; }
+.sk-id { min-width: 0; }
+.sk-name { margin: 0; font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.sk-role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
+/* Especialidade na mesma etiqueta dos temas da Home ("Sobre a série") */
+.sk-tag { padding: 5px 12px; border: 1px solid var(--blue-line); border-radius: 999px; background: var(--blue-soft); font-size: 13px; font-weight: 600; color: var(--navy); }
+.sk-block { min-width: 0; }
+.sk-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.sk-block p:not(.sk-label) { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text); }
+
+@media (max-width: 900px) {
+  /* Abertura em uma coluna: arte em cima, texto embaixo (estas regras vêm depois das do computador, por isso ficam aqui) */
+  .cp .cp-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 36px; }
+  /* Tablet e celular: o índice da série sai do topo (o vídeo sobe; os outros vídeos estão em "Continue explorando") */
+  .cp-series { display: none; }
+  /* Apoio com o logo branco sobre o azul, acima do título */
+  .cp .cp-hero .cp-disclosure--compact { display: inline-flex; justify-self: start; margin-bottom: 22px; }
+  .cp-disclosure--compact .cp-disclosure-label { color: rgb(255 255 255 / .88); }
+  .cp .cp-hero-inner { min-height: 0; }
+  .cp .vp-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'player' 'aside' 'about'; }
+  .cp .vp-aside { position: static; margin-top: 24px; }
+  .cp .vp-aside .share { grid-template-columns: 1fr 1fr; } /* lateral na largura toda: botões lado a lado */
+  .vp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sk { padding: 18px; }
+  .sk-head { gap: 14px; }
+  .sk-photo { width: 60px; height: 60px; }
+  .sk-photo svg { width: 28px; height: 28px; }
+}
+.cp .cp-player video, .cp .cp-player-media { border-radius: 12px; }
+/* Vídeo ainda não publicado: em vez do véu azul-escuro sobre a capa, um quadro de vidro claro no centro (a mesma
+   linguagem do lavanda da abertura); a capa fica com as cores dela */
+.cp .cp-player--soon .cp-player-media { box-shadow: 0 22px 48px -28px rgb(84 66 170 / .45); }
+/* O quadro usa o fundo da lateral e da ficha do especialista (#f7f8fd), quase opaco: a capa vermelha não tinge o
+   quadro de rosa. "Em breve" no formato da Home (ponto azul + texto), sem pílula */
+.cp .cp-player-soon { inset: auto; left: 50%; top: 50%; width: min(440px, 86%); gap: 8px; padding: 22px 28px 24px; border: 1px solid #e7e7f6; border-radius: 14px;
+  background: rgb(247 248 253 / .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -20px rgb(20 20 60 / .5); color: var(--ink); transform: translate(-50%, -50%); }
+.cp .cp-player-soon .soon-badge { gap: 10px; padding: 0; background: none; box-shadow: none; font-family: var(--font-heading); font-size: clamp(18px, 1.6vw, 21px); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.cp .cp-player-soon .soon-dot { display: none; } /* no quadro do player, "Em breve" vai sem a bolinha */
+/* Capa do vídeo com cursor de clique, como um player */
+.cp .cp-player--soon { cursor: pointer; }
+/* Com frase ou data embaixo (vídeo com data prevista), a frase é o destaque e "Em breve" vira o rótulo dela */
+.cp .cp-player-soon:has(.cp-player-soon-date) .soon-badge { gap: 8px; font-family: var(--font-body, inherit); font-size: 14px; font-weight: 600; color: var(--kind); }
+.cp .cp-player-soon-date { font-size: clamp(19px, 1.8vw, 24px); color: var(--ink); }
+.cp .cp-player-soon-note { color: #575c78; }
+
+/* Etiquetas em letras normais, não em caixa alta */
+.cp-disclosure-label, .soon-badge{ text-transform: none; letter-spacing: .01em; }
+.cp-disclosure-label { font-size: 12.5px; font-weight: 600; }
+/* O rótulo se alinha pela base da logo (a linha "A Medicine Company"), e não pelo meio da imagem */
+.cp .cp-disclosure { align-items: flex-end; }
+.cp .cp-disclosure-label { line-height: 1; padding-bottom: 2px; }
+.cp .cp-disclosure { gap: 12px; padding: 8px 14px; }
+/* Brandbook Lilly: a logo não vai dentro de caixa/selo nem com efeitos (sombra, vidro); fica solta, com respiro */
+.cp .cp-disclosure, .cp .cp-hero .cp-disclosure { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.soon-badge { font-size: 12px; font-weight: 600; }
+.soon-badge--large { font-size: 13.5px; }
+.cp-player-soon-note { font-size: 15px; }
+
+/* ---------- Responsivo ---------- */
+/* Notebook / desktop pequeno */
+@media (max-width: 1100px) {
+  .main-nav, .main-nav ul { gap: 20px; }
+}
+
+/* Tablet: menu vira hambúrguer, síntese empilha */
+@media (max-width: 900px) {
+  .menu-toggle { display: block; grid-column: 3; grid-row: 1; justify-self: end; }
+  .header-inner { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .hb--left { grid-column: 1; grid-row: 1; }
+  .hb--right { grid-column: 2; grid-row: 1; justify-self: end; }
+  /* Menu móvel: painel na largura toda, abaixo do cabeçalho */
+  .header-inner .main-nav { justify-self: stretch; }
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - 84px); overflow-y: auto; padding: 8px var(--gutter) 16px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgb(var(--navy-rgb) / .1); }
+  .main-nav.is-open { display: flex; }
+  .main-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .main-nav li { border-bottom: 1px solid var(--line); }
+  .nav-link { width: calc(100% + 20px); min-height: 48px; margin-inline: -10px; padding: 12px 10px; border-radius: 8px; justify-content: space-between; font-size: 16px; transition: color .2s ease, background .2s ease; }
+  .nav-link--note { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.35; }
+  .nav-note { position: static; font-size: 12.5px; white-space: normal; }
+  .nav-link::after { display: none; }
+  .nav-link:hover, .nav-link[aria-expanded="true"] { background: var(--blue-soft); }
+  .main-nav .dropdown-menu { position: static; box-shadow: none; border: 0; padding: 0 0 8px 12px; }
+  .main-nav .dropdown-menu a { padding-block: 12px; font-size: 15px; }
+
+  
+
+}
+
+@media (max-width: 900px) {
+  .tp-highlight-media { min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+  .sy-video-media { grid-row: 1 / 4; align-self: start; box-shadow: 0 10px 24px rgb(2 20 60 / .35), 0 0 0 1px rgb(255 255 255 / .1); }
+  .sy-video-media .play-badge--large { width: 30px; height: 30px; left: 8px; bottom: 8px; border-width: 1.5px; }
+  .sy-video-media .play-badge--large svg { width: 13px; height: 13px; }
+  .sy-video-media .duration { right: 6px; bottom: 6px; padding: 1px 6px; font-size: 11px; } /* a linha não tem fundo azul, então a pílula volta ao azul-claro */
+  .crumbs { font-size: 12px; margin-bottom: 14px; }
+  .se-thumb { width: 92px; }  .cp-disclosure { width: 100%; }
+  html { scroll-padding-top: 70px; }
+  /* Sem faixa do topo no celular: o aviso vai para o alto da primeira seção (selo) e o idioma para o menu */
+  .topbar { display: none; }
+  .m-disclosure { display: block; width: fit-content; max-width: 100%; margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 11px; line-height: 1.45; letter-spacing: .01em; text-wrap: balance; }
+  .m-disclosure strong { white-space: nowrap; }
+  .m-disclosure strong { font-weight: 600; }
+  /* Sobre a foto do banner: vidro escuro, no mesmo estilo do selo da série. A foto é clara no alto: fundo mais
+     fechado, para o texto branco manter o contraste */
+  .m-disclosure--dark { border: 1px solid rgb(255 255 255 / .28); background: rgb(4 30 80 / .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: rgb(255 255 255 / .85); }
+  .m-disclosure--dark strong { color: #fff; }
+  /* Páginas internas: selo claro no topo do fundo degradê */
+  .m-disclosure--light { order: -3; margin-bottom: 14px; border: 1px solid var(--blue-line); background: rgb(255 255 255 / .75); color: var(--kind); }
+  .m-disclosure--light strong { color: var(--ink); }
+  .nf .m-disclosure { margin-bottom: 18px; }
+  /* Idioma no fim do menu: as três opções em linhas largas */
+  .lang-list { display: block; margin-top: 18px; }
+  .lang-list-title { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .lang-list ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .main-nav .lang-list li { border: 0; }
+  .lang-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 10px 12px; border: 0; border-radius: 8px; background: none; font-size: 15px; color: var(--ink); text-align: left; cursor: pointer; }
+  .lang-list button[aria-pressed="true"] { background: var(--blue-soft); font-weight: 600; }
+  .lang-list .flag { width: 20px; height: 20px; }
+  /* Cabeçalho: logos com o mesmo peso visual, rótulos legíveis */
+  .header-inner { min-height: 72px; gap: 14px; padding-block: 10px; }
+  .hb { gap: 5px; }
+  .hb-partner { height: 45px; } /* mínimo do brandbook Lilly */
+  .hb-medscape { height: clamp(19px, 6vw, 24px); }
+  .main-nav { max-height: calc(100dvh - 72px); }
+
+  
+  .card { flex-basis: 88%; }
+  .card-media{ aspect-ratio: 16 / 9; }
+  .section-title { font-size: 25px; }
+
+}
+
+/* Em telas de toque não há hover: evita cards "presos" levantados depois do toque */
+@media (hover: none) {
+  .btn:hover svg { transform: none; }
+}
+/* ---------- Animações de entrada ----------
+   Só para quem não pediu menos movimento no sistema. Uma sequência na abertura do banner
+   (foto assenta, arcos se desenham, texto entra em cascata) e as seções sobem ao entrar na tela. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+  @keyframes enter-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes enter-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes enter-zoom { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes enter-settle { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  /* Arcos: revelados por "cortina" (tracejado + espessura fixa do SVG saem pontilhados); inset negativo no fim para não cortar o que passa da borda */
+  @keyframes enter-wipe-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20%); } }
+
+  /* Cabeçalho: aparece de leve, antes de tudo */
+  .topbar, .site-header { animation: enter-fade .5s ease-out both; }
+
+  /* Página interna: texto em cascata, arte assenta em seguida */
+  /* Topo de todas as páginas internas (conteúdo, área, listagens, busca, Síntese, não encontrado):
+     trilha, título, texto e o restante entram em cascata, como no banner da Home */
+  .cp-hero-text > *,
+  .se > .container > :not([data-stagger]), .nf-hero-text > *, .nf-code { animation: enter-rise .75s var(--ease-out) both; }
+  .nf-code { animation-delay: .2s; }
+  :is(.cp-hero-text, .tp-hero-text, .lp-hero .container, .synthesis > .container, .se > .container, .nf-hero-text) > :nth-child(2) { animation-delay: .08s; }
+  :is(.cp-hero-text, .tp-hero-text, .lp-hero .container, .synthesis > .container, .se > .container, .nf-hero-text) > :nth-child(3) { animation-delay: .16s; }
+  :is(.cp-hero-text, .tp-hero-text, .lp-hero .container, .synthesis > .container, .se > .container, .nf-hero-text) > :nth-child(4) { animation-delay: .24s; }
+  :is(.cp-hero-text, .tp-hero-text, .lp-hero .container, .synthesis > .container, .se > .container, .nf-hero-text) > :nth-child(5) { animation-delay: .32s; }
+  :is(.cp-hero-text, .tp-hero-text, .lp-hero .container, .synthesis > .container, .se > .container, .nf-hero-text) > :nth-child(n+6) { animation-delay: .4s; }
+  .cp-series { animation: enter-rise .9s .25s var(--ease-out) both; }
+
+  /* Seções: sobem ao entrar na tela (classe colocada por useReveal) */
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+  [data-reveal].is-revealed { opacity: 1; transform: none; }
+  /* Listas (cards, notícias, resultados, áreas da Síntese): os itens sobem um depois do outro */
+  [data-stagger] > * { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+  [data-stagger].is-revealed > * { opacity: 1; transform: none; }
+  [data-stagger].is-revealed > :nth-child(2) { transition-delay: .07s; }
+  [data-stagger].is-revealed > :nth-child(3) { transition-delay: .14s; }
+  [data-stagger].is-revealed > :nth-child(4) { transition-delay: .21s; }
+  [data-stagger].is-revealed > :nth-child(5) { transition-delay: .28s; }
+  [data-stagger].is-revealed > :nth-child(6) { transition-delay: .35s; }
+  [data-stagger].is-revealed > :nth-child(n+7) { transition-delay: .42s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Página de vídeo: tablet e celular ---------- */
+/* Tablet: faixa da arte mais baixa, e "Continue explorando" volta às três colunas do computador (as linhas largas
+   deixavam metade da tela vazia) */
+@media (min-width: 641px) and (max-width: 900px) {
+  .cp .cp-disclosure { justify-self: start; width: fit-content; max-width: 100%; }
+  .cp-more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 24px); margin-top: 28px; }
+  .cp-more-list li + li { border-top: 0; }
+  .cp-more-item { display: flex; flex-direction: column; gap: 14px; padding: 0; }
+  .cp-more-title { font-size: 16px; }
+  .cp-more .fv-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .cp-more .fv-meta > span + span::before { content: none; }
+}
+/* Celular: o vídeo é o conteúdo principal, então a abertura fica compacta e o player sobe */
+@media (max-width: 640px) {
+  .cp .cp-hero-inner { gap: 0; padding-block: 16px 28px; }
+  .cp .m-disclosure--dark { margin-bottom: 14px; }
+  .cp .crumbs { margin-bottom: 12px; font-size: 13px; }
+  /* Selo do patrocinador do tamanho do conteúdo, não esticado na largura toda */
+  .cp .cp-disclosure { justify-self: start; width: fit-content; max-width: 100%; gap: 10px; margin-bottom: 20px; padding: 7px 12px; }
+  .cp .cp-disclosure-label { font-size: 11.5px; white-space: nowrap; }
+  .cp .cp-title { margin: 0 0 10px; font-size: clamp(26px, 7.4vw, 30px); }
+  .cp-eyebrow { margin-bottom: 10px; font-size: 13.5px; }
+  .cp .cp-summary { font-size: 15.5px; line-height: 1.55; }
+  .cp .vp-layout { padding-top: 20px; }
+  /* "Em breve" numa faixa de vidro no pé da capa, em vez de um quadro que cobria quase toda a imagem */
+  .cp .cp-player-soon { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; align-items: flex-start; gap: 2px; padding: 10px 14px; border-radius: 10px; text-align: left; transform: none; }
+  .cp .cp-player-soon .soon-badge { font-size: 16px; }
+  .cp .cp-player-soon:has(.cp-player-soon-date) .soon-badge { font-size: 12.5px; }
+  .cp .cp-player-soon-date { font-size: 16.5px; line-height: 1.25; }
+  .cp .cp-player-soon-note { max-width: none; font-size: 12.5px; line-height: 1.45; }
+  .cp .vp-aside { margin-top: 16px; gap: 18px; padding: 18px; }
+  .cp .vp-about { padding-top: 32px; }
+}
+/* Celular: vídeo com mais destaque, quase de borda a borda (8 px de margem em vez da margem da página) e, enquanto
+   é só a capa, um pouco mais alto (3:2 em vez de 16:9); o vídeo de verdade continua 16:9 */
+@media (max-width: 640px) {
+  .cp .vp-player { margin-inline: calc(8px - var(--gutter)); }
+  .cp .cp-player--soon .cp-player-media { aspect-ratio: 3 / 2; }
+}

@@ -1,0 +1,13 @@
+# Dependências e build
+node_modules
+dist
+
+# Claude Code
+.claude/
+
+# Credenciais de produção (criado só no servidor)
+backend/web/server/config.local.php
+
+# Material recebido do cliente: o brandbook da Lilly é confidencial ("not to be shared") e tem 24 MB.
+# Fica só na máquina; as versões usadas no site estão em public/images e os textos, em src/data/locales.
+docs/briefing/

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <!-- Site só no tema claro: "only" impede o navegador (Chrome, app do Google) de escurecer a página sozinho no modo
+         escuro do celular, o que deixava o cabeçalho preto, o logo da Medscape apagado e o banner com cores invertidas.
+         darkreader-lock: o mesmo aviso para extensões de modo escuro -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="darkreader-lock" />
+    <meta name="theme-color" content="#054aa7" />
+    <title>__EVENT__ · Medscape</title>
+    <meta name="description" content="Quatro conversas com especialistas para aproximar evidências, experiência clínica e decisões de tratamento." />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn, e-mail...).
+         __SITE_URL__ vira o endereço público no build: SITE_URL=https://.../ npm run build -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Medscape" />
+    <meta property="og:title" content="__EVENT__ · Medscape" />
+    <meta property="og:description" content="Quatro conversas com especialistas para aproximar evidências, experiência clínica e decisões de tratamento." />
+    <meta property="og:url" content="__SITE_URL__" />
+    <!-- Imagem de compartilhamento (1200 × 630): salvar em public/og-image.jpg e trocar o "summary" abaixo por
+         "summary_large_image", incluindo:
+         <meta property="og:image" content="__SITE_URL__og-image.jpg" /> -->
+    <meta name="twitter:card" content="summary" />
+    <!-- Sem login (padrão: npm run dev / npm run build) esta página carrega o app direto.
+         Com login (npm run build:login), vira a tela de cadastro/login (src/gate/) e o app fica em
+         home.html, entregue pelo index.php só com sessão. -->
+  </head>
+  <body id="topo">
+    <div id="root"></div>
+    <script type="module" src="/src/gate/main.jsx"></script>
+  </body>
+</html>
