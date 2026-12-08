@@ -60,7 +60,7 @@ export default {
   content: {
     'video-1': ['¿Qué cambió en la guía de la EHA 2026 para la LLC?', 'Una conversación sobre las principales actualizaciones de la guía y cómo orientan las decisiones de tratamiento, desde la evaluación de los biomarcadores hasta la elección de la primera línea.'],
     'video-2': ['¿Qué pueden cambiar las nuevas evidencias en el tratamiento de la LLC?', 'Los especialistas analizan investigaciones sobre la duración del tratamiento, la enfermedad residual medible y nuevas combinaciones, además de las preguntas que aún deben responderse.'],
-    'video-3': ['¿Cómo individualizar la primera línea de tratamiento en la LLC?', 'Eficacia, seguridad y decisión compartida en la LLC.'],
+    'video-3': ['¿Cómo individualizar la primera línea de tratamiento en la LLC?', 'El paciente en el centro de la toma de decisiones terapéuticas'],
     'video-4': ['Eficacia, seguridad y decisión compartida en la LLC', 'La Dra. Patrícia Giacon analiza cómo ponderar beneficios, riesgos y preferencias del paciente, con atención al riesgo cardiovascular y a la evidencia sobre pirtobrutinib tras un tratamiento previo con un inhibidor covalente de BTK.'],
   },
 
@@ -82,7 +82,7 @@ export default {
   footer: {
     developedBy: 'Desarrollado por',
     requestedBy: 'Con el apoyo de',
-    audience: 'Contenido destinado exclusivamente a profesionales de la salud.',
+    audience: 'Contenido destinado exclusivamente a profesionales de la salud. MMAT-11675. Diciembre/2026.',
     privacy: { label: 'Política de privacidad', href: 'https://www.medscape.com/public/privacy' },
     newTab: '(se abre en una nueva pestaña)',
   },

@@ -22,8 +22,8 @@ const specialtyOptions = medicalSpecialties.map((s) => ({ value: s, label: s }))
 const brand = {
   partner: 'Lilly',
   kicker: 'Série em vídeo · Hematologia',
-  title: ['Hematologia em', 'perspectiva'],
-  lead: 'Quatro conversas com especialistas para aproximar evidências, experiência clínica e decisões de tratamento.',
+  title: ['Leucemia linfocítica crônica', '(LLC) em perspectiva'],
+  lead: 'Quatro episódios com especialistas sobre a diretriz da EHA, as evidências emergentes e as decisões de tratamento na leucemia linfocítica crônica (LLC).',
 };
 
 // Foto do banner da Home: só aparece quando existir e tiver passado por scripts/gerar-variantes.py
@@ -35,7 +35,7 @@ const heroSrcSet = (ext) =>
 const highlights = [
   `Os quatro vídeos da série ${EVENT_NAME}`,
   'Transcrição completa de cada vídeo, com download em PDF',
-  'Individualização do tratamento, segurança e comorbidades nas decisões clínicas',
+  'Diretriz da EHA, novas evidências e decisão compartilhada no tratamento da LLC',
 ];
 
 const initialForm = {
@@ -349,7 +349,8 @@ export default function CadastroPage({ onEnter }) {
   
             <footer className="cadastro-footer">
               <p>Desenvolvido pela Medscape com o apoio da {brand.partner}.</p>
-              <p>Conteúdo destinado exclusivamente a profissionais de saúde.</p>
+              {/* Mesmo aviso do rodapé do site (locales/pt.js → footer.audience), com código e data do material */}
+              <p>Conteúdo destinado exclusivamente a profissionais da saúde. MMAT-11675. Dezembro/2026.</p>
             </footer>
           </div>
         </div>

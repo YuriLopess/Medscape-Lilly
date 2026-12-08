@@ -32,14 +32,15 @@ const partnerLogoWhite = 'images/logos/lilly-branco.png?v=1';
 /*
   Especialistas dos vídeos. Os vídeos citam a pessoa pelo nome; qualquer um dos nomes da lista liga o vídeo à foto e
   aos dados dela. Função na série, especialidade, cargo, minicurrículo e conflitos em locales/<idioma>.js → people[id].
+  crm: registro profissional, mostrado ao lado do nome (revisão médica da Lilly, 07/12/2026).
   Foto (opcional, quadrada, 360 px ou mais): photo: 'images/especialistas/nome-sobrenome.jpg?v=1'. Sem foto, aparecem
   as iniciais.
 */
 const people = [
-  { id: 'ederson-mattos', names: ['Dr. Ederson Roberto de Mattos'] },
-  { id: 'danielle-leao', names: ['Dra. Danielle Leão'] },
-  { id: 'talita-silveira', names: ['Dra. Talita Máira Bueno da Silveira'] },
-  { id: 'patricia-giacon', names: ['Dra. Patrícia Giacon'] },
+  { id: 'ederson-mattos', names: ['Dr. Ederson Roberto de Mattos'], crm: 'CRM-SP 102054' },
+  { id: 'danielle-leao', names: ['Dra. Danielle Leão'], crm: 'CRM-SP 94841' },
+  { id: 'talita-silveira', names: ['Dra. Talita Maira Bueno da Silveira'], crm: 'CRM-SP 113065' },
+  { id: 'patricia-giacon', names: ['Dra. Patrícia Giacon'], crm: 'CRM-SP 125651' },
 ];
 const personByName = new Map(people.flatMap((p) => p.names.map((n) => [n, p])));
 
@@ -61,7 +62,7 @@ const workshop = [{ name: 'Dr. Ederson Roberto de Mattos' }, { name: 'Dra. Danie
 const featuredBase = [
   { n: 1, slug: 'diretriz-eha-2026', speakers: workshop },
   { n: 2, slug: 'novas-evidencias-em-llc', speakers: workshop },
-  { n: 3, slug: 'primeira-linha-na-llc', speakers: [{ name: 'Dra. Talita Máira Bueno da Silveira' }] },
+  { n: 3, slug: 'primeira-linha-na-llc', speakers: [{ name: 'Dra. Talita Maira Bueno da Silveira' }] },
   { n: 4, slug: 'eficacia-seguranca-e-decisao-compartilhada', speakers: [{ name: 'Dra. Patrícia Giacon' }] },
 ].map(({ n, ...v }) => ({
   id: `video-${n}`,
@@ -119,7 +120,7 @@ export function buildContent(lang) {
       // Foto e dados vêm do cadastro de especialistas, pelo nome
       speakers: (item.speakers ?? []).map((s) => {
         const p = personByName.get(s.name);
-        return p ? { photo: p.photo, ...personInfo(p), ...s } : s;
+        return p ? { photo: p.photo, crm: p.crm, ...personInfo(p), ...s } : s;
       }),
     };
   };

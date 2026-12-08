@@ -482,6 +482,8 @@ button { font: inherit; color: inherit; }
 .sk-id { min-width: 0; }
 .sk-part { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lilly-red, #d31710); }
 .sk-name { margin: 0; font-family: var(--font-heading); font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+/* Registro profissional logo abaixo do nome (mesma posição no computador e no celular) */
+.sk-crm { display: block; margin-top: 2px; font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
 .sk-role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
 /* Especialidade na mesma etiqueta dos temas da Home ("Sobre a série") */
 .sk-tag { padding: 5px 12px; border: 1px solid var(--blue-line); border-radius: 999px; background: var(--blue-soft); font-size: 13px; font-weight: 600; color: var(--navy); }

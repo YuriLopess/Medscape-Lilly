@@ -64,7 +64,7 @@ export default {
   content: {
     'video-1': ['What changed in the EHA 2026 guideline for CLL?', 'A conversation about the main updates to the guideline and how they guide treatment decisions, from biomarker assessment to the choice of first-line therapy.'],
     'video-2': ['What could new evidence change in CLL treatment?', 'The experts discuss research on treatment duration, measurable residual disease, and new combinations, as well as the questions that remain to be answered.'],
-    'video-3': ['How can first-line treatment be individualized in CLL?', 'Efficacy, safety, and shared decision-making in CLL.'],
+    'video-3': ['How can first-line treatment be individualized in CLL?', 'The patient at the center of treatment decision-making'],
     'video-4': ['Efficacy, safety, and shared decision-making in CLL', 'Dr. Patrícia Giacon discusses how to weigh benefits, risks, and patient preferences, with attention to cardiovascular risk and the evidence on pirtobrutinib after prior treatment with a covalent BTK inhibitor.'],
   },
 
@@ -83,7 +83,7 @@ export default {
   footer: {
     developedBy: 'Developed by',
     requestedBy: 'With support from',
-    audience: 'Content intended exclusively for healthcare professionals.',
+    audience: 'Content intended exclusively for healthcare professionals. MMAT-11675. December/2026.',
     privacy: { label: 'Privacy policy', href: 'https://www.medscape.com/public/privacy' },
     newTab: '(opens in a new tab)',
   },

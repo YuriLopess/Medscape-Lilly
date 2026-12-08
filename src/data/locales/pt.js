@@ -66,9 +66,8 @@ export default {
   content: {
     'video-1': ['O que mudou na diretriz da EHA 2026 para LLC?', 'Uma conversa sobre as principais atualizações da diretriz e como elas orientam as decisões de tratamento, da avaliação dos biomarcadores à escolha da primeira linha.'],
     'video-2': ['O que as novas evidências podem mudar no tratamento da LLC?', 'Os especialistas discutem pesquisas sobre duração do tratamento, doença residual mensurável e novas combinações, além das perguntas que ainda precisam ser respondidas.'],
-    // Texto de apoio igual ao título do vídeo 4, como veio na revisão: confirmar com a Medscape
-    'video-3': ['Como individualizar a primeira linha de tratamento na LLC?', 'Eficácia, segurança e decisão compartilhada na LLC.'],
-    'video-4': ['Eficácia, segurança e decisão compartilhada na LLC', 'A Dra. Patrícia Giacon discute como ponderar benefícios, riscos e preferências do paciente, com atenção ao risco cardiovascular e às evidências sobre pirtobrutinibe após tratamento prévio com um inibidor covalente de BTK.'],
+    'video-3': ['Como individualizar a primeira linha de tratamento na LLC?', 'O paciente no centro da tomada de decisão terapêutica'],
+    'video-4': ['Eficácia, segurança e decisão compartilhada na LLC', 'A Dra. Patrícia Giacon discute como ponderar benefícios, riscos e preferências do paciente, com atenção ao risco cardiovascular e às evidências sobre pirtobrutinibe após tratamento prévio com um inibidor covalente da BTK.'],
   },
 
   /* Avisos obrigatórios (diretrizes Medscape, versão em português do PDF).
@@ -92,7 +91,8 @@ export default {
   footer: {
     developedBy: 'Desenvolvido por',
     requestedBy: 'Com o apoio da',
-    audience: 'Conteúdo destinado exclusivamente a profissionais de saúde.',
+    // Com o código e a data de aprovação do material (revisão médica da Lilly, 07/12/2026)
+    audience: 'Conteúdo destinado exclusivamente a profissionais da saúde. MMAT-11675. Dezembro/2026.',
     privacy: { label: 'Política de privacidade', href: 'https://www.medscape.com/public/privacy' },
     newTab: '(abre em nova aba)',
   },
