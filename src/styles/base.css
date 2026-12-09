@@ -196,10 +196,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
 }
 
-/* ---------- Apoiadores ---------- */
-/* Faixa contínua de logos: cartões em loop, bordas esfumadas, cor ao passar o mouse */
-.supporters { overflow: hidden; background: #fff; }
-
 /* ---------- Rodapé mínimo ---------- */
 /* Fundo cinza-claro; Medscape à esquerda e instituição à direita; no centro, público, aviso obrigatório (D) e privacidade (E) */
 .site-footer { background: #f5f6f8; border-top: 1px solid var(--line); padding-block: clamp(56px, 6vw, 88px) clamp(40px, 4vw, 56px); color: var(--text); }

@@ -73,7 +73,7 @@ const featuredBase = [
   ...v,
 }));
 
-// Apoiadores (seção no fim da Home e avisos obrigatórios).
+// Apoiadores (avisos obrigatórios de apoio: topo, rodapé e página de vídeo).
 // Não incluir a Medscape aqui: pelas diretrizes, o logo dela só aparece no cabeçalho/rodapé, nunca ao lado da empresa.
 export const supporters = [{ name: SPONSOR, logo: partnerLogo, logoWhite: partnerLogoWhite }];
 

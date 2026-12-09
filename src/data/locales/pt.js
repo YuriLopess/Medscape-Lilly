@@ -111,7 +111,6 @@ export default {
     featuredLead: 'Especialistas discutem diretrizes e evidências emergentes e mostram como a eficácia, a segurança e as preferências do paciente orientam a individualização do tratamento da leucemia linfocítica crônica (LLC).',
     watchNow: 'Assistir',
     duration: 'Duração',
-    supportersTitle: 'Apoiadores',
 
     // Antes da publicação dos conteúdos
     soon: 'Em breve',

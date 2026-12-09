@@ -105,16 +105,6 @@
 .fv-row:hover .fv-play { background: #fff; color: var(--ink); }
 .fv-row:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 4px; border-radius: 8px; }
 
-/* ---------- Apoiadores (um só): título no meio entre dois fios com o degradê dos Destaques, logo embaixo ---------- */
-.supporters.section { padding-block: clamp(24px, 3vw, 48px) clamp(64px, 7vw, 104px); }
-.supporters .sp-head { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
-.supporters .sp-head::before, .supporters .sp-head::after { content: ''; flex: 1; height: 3px; border-radius: 3px; }
-.supporters .sp-head::before { background: linear-gradient(90deg, rgb(15 158 213 / 0) 0%, var(--accent-light) 45%, #054aa7 100%); }
-.supporters .sp-head::after { background: linear-gradient(90deg, #054aa7 0%, rgb(160 43 147 / .55) 55%, rgb(160 43 147 / 0) 100%); }
-.supporters .sp-head .section-title { flex: none; text-align: center; }
-.sp-single { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; margin: 0; padding: clamp(28px, 3vw, 44px) 0 0; list-style: none; }
-.sp-single img { display: block; width: auto; height: clamp(46px, 4.4vw, 60px); }
-
 @media (max-width: 1000px) {
   .fv-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .fv-feature { aspect-ratio: 16 / 9; }

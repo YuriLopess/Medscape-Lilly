@@ -101,7 +101,6 @@ export default {
     featuredLead: 'Especialistas analizan las guías y la evidencia emergente y muestran cómo la eficacia, la seguridad y las preferencias del paciente orientan la individualización del tratamiento de la leucemia linfocítica crónica (LLC).',
     watchNow: 'Ver',
     duration: 'Duración',
-    supportersTitle: 'Patrocinadores',
 
     // Antes de la publicación de los contenidos
     soon: 'Próximamente',

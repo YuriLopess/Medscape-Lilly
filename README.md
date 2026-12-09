@@ -19,7 +19,7 @@ npm run build:login    # gera dist/ com login: front + backend PHP + .htaccess
 
 ## Páginas
 
-- **Home** (`#/`): banner, Sobre a série (`#sobre`), Assista à série (`#destaques`: um vídeo grande e três menores) e Apoiadores.
+- **Home** (`#/`): banner, Sobre a série (`#sobre`), Assista à série (`#destaques`: um vídeo grande e três menores).
 - **Vídeo** (`#/videos/<slug>`): vídeo e "Sobre o vídeo"; na lateral, compartilhamento (e-mail e WhatsApp), ficha e o botão da transcrição em PDF.
 
 Textos: sugestão de 03/12/2026. Regras de marca: diretrizes Medscape e brandbook da Lilly (logo com tagline ≥ 45 px de
@@ -193,7 +193,7 @@ src/
   i18n.jsx, langContext.js Idioma atual (pt/en/es) e troca de idioma
   components/
     layout/                SiteHeader, SiteFooter, Disclosure (avisos Medscape), PartnerLogo, Flags
-    home/                  HomePage: Hero → AboutSeries → FeaturedVideos → Supporters
+    home/                  HomePage: Hero → AboutSeries → FeaturedVideos
     video/                 VideoPage, VideoTabs, ShareBar, Breadcrumb, ReturnBand
     ui/                    Media (imagens responsivas), Icons
     NotFound.jsx           Página não encontrada

@@ -102,7 +102,6 @@ export default {
     featuredLead: 'Experts discuss guidelines and emerging evidence and show how efficacy, safety, and patient preferences guide the individualization of treatment for chronic lymphocytic leukemia (CLL).',
     watchNow: 'Watch',
     duration: 'Duration',
-    supportersTitle: 'Supporters',
 
     // Before the content is published
     soon: 'Coming soon',
