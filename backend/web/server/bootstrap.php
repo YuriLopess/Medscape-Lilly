@@ -54,6 +54,9 @@ function client_ip(): string
 function current_session(): ?array
 {
     $token = $_COOKIE[SESSION_COOKIE] ?? '';
+    if (is_string($token) && banner_pass_valid($token)) {
+        return ['usuario_id' => null];
+    }
     if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
         return null;
     }
@@ -85,13 +88,54 @@ function start_session(?int $usuarioId, ?int $days = null): void
     $pdo->prepare('INSERT INTO sessoes (usuario_id, token_hash, expira_em) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? DAY))')
         ->execute([$usuarioId, hash('sha256', $token), $days]);
 
-    setcookie(SESSION_COOKIE, $token, [
-        'expires' => time() + $days * 86400,
+    set_session_cookie($token, time() + $days * 86400);
+}
+
+function set_session_cookie(string $value, int $expires): void
+{
+    setcookie(SESSION_COOKIE, $value, [
+        'expires' => $expires,
         'path' => '/',
         'secure' => is_https(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+}
+
+/**
+ * Entrada pelo link sem login ($code já validado por banner_code_valid). A sessão normal fica no banco; com o
+ * banco fora do ar, vale um passe assinado no próprio cookie, pra o link abrir mesmo assim (sem registro em acessos).
+ */
+function start_banner_session(string $code): void
+{
+    $days = (int) app_config()['banner_session_days'];
+    try {
+        start_session(null, $days);
+        log_access(null, 'banner');
+    } catch (Throwable $e) {
+        error_log('[lilly] banner session failed, using signed pass: ' . $e->getMessage());
+        $expires = time() + $days * 86400;
+        set_session_cookie("b$expires." . banner_pass_signature($expires, $code), $expires);
+    }
+}
+
+/** Assinatura do passe: a chave é o próprio código do link, então tirar o código da configuração anula os passes. */
+function banner_pass_signature(int $expires, string $code): string
+{
+    return hash_hmac('sha256', "banner|$expires", $code);
+}
+
+function banner_pass_valid(string $pass): bool
+{
+    if (!preg_match('/^b(\d{10})\.([a-f0-9]{64})$/', $pass, $m) || (int) $m[1] <= time()) {
+        return false;
+    }
+    foreach ((array) app_config()['banner_codes'] as $code) {
+        if (banner_code_valid($code) && hash_equals(banner_pass_signature((int) $m[1], $code), $m[2])) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function end_session(): void

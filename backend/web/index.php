@@ -14,15 +14,10 @@ $session = current_session_or_null();
 
 if ($session === null) {
     if (banner_code_valid($_GET['acesso'] ?? null)) {
-        try {
-            start_session(null, (int) app_config()['banner_session_days']);
-            log_access(null, 'banner');
-            // Tira o código da barra de endereço, pra ele não ser copiado junto com a página.
-            header('Location: ' . url_without_code(), true, 302);
-            exit;
-        } catch (Throwable $e) {
-            error_log('[lilly] banner session failed: ' . $e->getMessage());
-        }
+        start_banner_session($_GET['acesso']);
+        // Tira o código da barra de endereço, pra ele não ser copiado junto com a página.
+        header('Location: ' . url_without_code(), true, 302);
+        exit;
     }
     readfile(__DIR__ . '/index.html');
     exit;
