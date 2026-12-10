@@ -50,7 +50,11 @@ export default {
     'danielle-leao': {
       part: 'Moderadora',
       specialty: 'Hematologia e Hemoterapia',
-      role: 'Hematologista titular do Centro de Oncologia e Hematologia da BP – A Beneficência Portuguesa de São Paulo',
+      role: [
+        'Hematologista titular do Centro de Oncologia e Hematologia da BP – A Beneficência Portuguesa de São Paulo',
+        'Hematologista e pesquisadora clínica da BP e da CROMA Oncologia',
+        'Coordenadora do Comitê de Pesquisa da ABHH',
+      ],
     },
     'talita-silveira': {
       specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
@@ -58,7 +62,12 @@ export default {
     },
     'patricia-giacon': {
       specialty: 'Hematologia e Hemoterapia',
-      role: 'Encarregada do Serviço de Onco-Hematologia do Hospital Santa Marcelina',
+      role: [
+        'Encarregada do Serviço de Onco-Hematologia do Hospital Santa Marcelina',
+        'Médica hematologista, com título de especialista pela ABHH',
+        'Responsável pelo ambulatório de doenças linfoproliferativas do Hospital Santa Marcelina',
+        'Investigadora principal nos estudos clínicos de linfomas e LLC no Centro de Pesquisa Clínica do Hospital Santa Marcelina',
+      ],
     },
   },
 

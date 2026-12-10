@@ -48,7 +48,11 @@ export default {
     'danielle-leao': {
       part: 'Moderator',
       specialty: 'Hematology and Hemotherapy',
-      role: 'Staff hematologist at the Oncology and Hematology Center of BP – A Beneficência Portuguesa de São Paulo',
+      role: [
+        'Staff hematologist at the Oncology and Hematology Center of BP – A Beneficência Portuguesa de São Paulo',
+        'Hematologist and clinical researcher at BP and CROMA Oncologia',
+        'Coordinator of the ABHH Research Committee',
+      ],
     },
     'talita-silveira': {
       specialty: 'Hematology and Hemotherapy, with a focus on onco-hematology',
@@ -56,7 +60,12 @@ export default {
     },
     'patricia-giacon': {
       specialty: 'Hematology and Hemotherapy',
-      role: 'Head of the Onco-Hematology Service at Hospital Santa Marcelina',
+      role: [
+        'Head of the Onco-Hematology Service at Hospital Santa Marcelina',
+        'Hematologist, board-certified by ABHH',
+        'Head of the lymphoproliferative disorders outpatient clinic at Hospital Santa Marcelina',
+        'Principal investigator in lymphoma and CLL clinical trials at the Clinical Research Center of Hospital Santa Marcelina',
+      ],
     },
   },
 

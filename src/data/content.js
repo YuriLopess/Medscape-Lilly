@@ -99,7 +99,7 @@ export function buildContent(lang) {
   const dateFormat = new Intl.DateTimeFormat(L.htmlLang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const formatDate = (iso) => dateFormat.format(new Date(`${iso}T00:00:00Z`)).replace('.', '');
 
-  // Dados da pessoa no idioma: { specialty, role, bio, coi }
+  // Dados da pessoa no idioma: { specialty, role (texto ou lista), bio, coi }
   const personInfo = (person) => L.people?.[person?.id];
 
   const prepare = (item) => {

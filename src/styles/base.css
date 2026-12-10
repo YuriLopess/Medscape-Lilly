@@ -468,7 +468,7 @@ button { font: inherit; color: inherit; }
 /* Ficha do especialista no lavanda da página: identificação no alto, minicurrículo e conflitos embaixo */
 /* Ficha do especialista no mesmo cartão branco da lateral e do índice da série */
 .sk { display: grid; gap: 18px; padding: 24px 26px 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 26px 50px -38px rgb(5 47 114 / .5); }
-.sk-head { display: flex; align-items: center; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sk-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 /* Sem minicurrículo nem conflitos (ainda): o card termina na identificação, sem a linha divisória */
 .sk-head:last-child { padding-bottom: 0; border-bottom: 0; }
 .sk-head:last-child::after { content: none; }
@@ -481,6 +481,10 @@ button { font: inherit; color: inherit; }
 /* Registro profissional logo abaixo do nome (mesma posição no computador e no celular) */
 .sk-crm { display: block; margin-top: 2px; font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
 .sk-role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text); }
+/* Mais de um cargo: lista embaixo da especialidade (no celular, na largura toda do cartão) */
+.sk-roles { grid-column: 2; display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; color: var(--text); }
+.sk-roles li { position: relative; padding-left: 16px; }
+.sk-roles li::before { content: ''; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-light); }
 /* Especialidade na mesma etiqueta dos temas da Home ("Sobre a série") */
 .sk-tag { padding: 5px 12px; border: 1px solid var(--blue-line); border-radius: 999px; background: var(--blue-soft); font-size: 13px; font-weight: 600; color: var(--navy); }
 .sk-block { min-width: 0; }
@@ -501,7 +505,8 @@ button { font: inherit; color: inherit; }
   .cp .vp-aside .share { grid-template-columns: 1fr 1fr; } /* lateral na largura toda: botões lado a lado */
   .vp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sk { padding: 18px; }
-  .sk-head { gap: 14px; }
+  .sk-head { column-gap: 14px; }
+  .sk-roles { grid-column: 1 / -1; margin-top: 16px; }
   .sk-photo { width: 60px; height: 60px; }
   .sk-photo svg { width: 28px; height: 28px; }
 }

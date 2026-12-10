@@ -71,6 +71,8 @@ export function TranscriptDownload({ item }) {
 // Especialista: foto, função na série (ex.: moderadora), nome, especialidade e cargo, minicurrículo e conflitos declarados
 function Speaker({ speaker }) {
   const { page } = useContent();
+  // Um cargo (texto) fica ao lado da especialidade; vários (lista) vão em tópicos, embaixo dela
+  const roles = [].concat(speaker.role ?? []);
   return (
     <li data-reveal className="sk">
       {/* Identificação: foto, nome, especialidade (etiqueta) e cargo/instituição */}
@@ -88,13 +90,18 @@ function Speaker({ speaker }) {
             {speaker.name}
             {speaker.crm && <span className="sk-crm">{speaker.crm}</span>}
           </h4>
-          {(speaker.specialty || speaker.role) && (
+          {(speaker.specialty || roles.length === 1) && (
             <p className="sk-role">
               {speaker.specialty && <span className="sk-tag">{speaker.specialty}</span>}
-              {speaker.role && <span>{speaker.role}</span>}
+              {roles.length === 1 && <span>{roles[0]}</span>}
             </p>
           )}
         </div>
+        {roles.length > 1 && (
+          <ul className="sk-roles">
+            {roles.map((r) => <li key={r}>{r}</li>)}
+          </ul>
+        )}
       </div>
       {/* Minicurrículo e conflitos, cada um com o próprio rótulo */}
       {speaker.bio && (
